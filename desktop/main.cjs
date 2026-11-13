@@ -299,9 +299,9 @@ async function finishClose(update = false) {
   if (update && !updater?.pending) throw new Error('No verified application update is ready.');
   if ([...jobs.values()].some(j => j.status === 'running')) throw new Error('Finish or cancel active work before installing an update.');
   try {
-    await win.webContents.executeJavaScript('window.__jdiFlush?.()'); await requestQueue; await writeQueue;
+    await win.webContents.executeJavaScript('document.querySelector("#app").inert = true; window.__jdiFlush?.()'); await requestQueue; await writeQueue;
     if (update && updater?.pending) { installingUpdate = true; await updater.prepareInstall(); }
     updater?.stop(); closing = true; win.destroy(); app.quit();
-  } catch (e) { installingUpdate = false; if (updater) { updater.retryAfter = Date.now() + 3600000; updater.emit('error', e.message); } dialog.showErrorBox('Could not finish safely', `${e.message}\nThe app is staying open to protect your work.`); }
+  } catch (e) { installingUpdate = false; await win.webContents.executeJavaScript('document.querySelector("#app").inert = false').catch(() => {}); if (updater) { updater.retryAfter = Date.now() + 3600000; updater.emit('error', e.message); } dialog.showErrorBox('Could not finish safely', `${e.message}\nThe app is staying open to protect your work.`); }
 }
 app.on('window-all-closed', () => app.quit());

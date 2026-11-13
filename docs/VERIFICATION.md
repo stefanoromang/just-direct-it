@@ -4,7 +4,7 @@
 
 Created by **Stefano Roman**. Dedicated repository: https://github.com/stefanoromang/just-direct-it .
 
-- **17 local unit/integration tests pass**, including signature tampering, asset/path validation, anti-rollback version comparison, daily/missed/future-clock schedules, download verification, idle installation deferral, oversized metadata rejection and failed-check retry behavior.
+- **18 local unit/integration tests pass**, including signature tampering, asset/path validation, anti-rollback version comparison, daily/missed/future-clock schedules, download verification, idle installation deferral, oversized metadata rejection and failed-check retry behavior. A real POSIX installer helper replaces a controlled AppImage fixture and refuses a tampered package, including paths with spaces/apostrophes.
 - Actual Electron import/edit/export/responsive/close-save tests pass with the new updater and creator credit.
 - Release workflow builds macOS arm64/x64, Windows x64, Debian x64 and Linux AppImage on native OS runners, and runs actual packaged-app smoke tests. Publication is gated on all packages and signed manifest generation. Consult the workflow/release for the final remote results; the original record below describes the earlier 0.1.0 local-only checks.
 - Daily update checks run only while the installed app is open, catch up on launch, retry failures hourly, verify Ed25519/SHA-256, and save work before idle installation. Debian package installation uses normal PolicyKit approval. No privilege bypass or always-running update daemon is installed.

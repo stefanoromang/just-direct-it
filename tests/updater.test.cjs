@@ -69,3 +69,18 @@ test('installer scripts quote paths, recheck hashes and use OS approval for syst
   const win = installScript({ ...base, platform: 'win32', format: 'exe' }); assert.match(win, /Get-FileHash/); assert.match(win, /O''Brien/); assert.match(win, /Wait-Process/);
   assert.throws(() => installScript({ ...base, platform: 'darwin', digest: 'bad' }));
 });
+test('POSIX installer actually replaces an AppImage fixture and refuses a tampered package', { skip: process.platform === 'win32' }, async () => {
+  const dir = await fs.mkdtemp(path.join(process.env.OPENCODE_TMP_DIR || os.tmpdir(), "jdi-install-O'Brien-"));
+  const { run } = require('../desktop/process.cjs');
+  const file = path.join(dir, 'next.AppImage'), target = path.join(dir, 'current.AppImage'), pendingPath = path.join(dir, 'pending.json');
+  const next = Buffer.from('#!/bin/sh\nexit 0\n'), digest = createHash('sha256').update(next).digest('hex');
+  try {
+    await fs.writeFile(file, next); await fs.writeFile(target, 'old'); await fs.writeFile(pendingPath, '{}');
+    const helper = path.join(dir, 'apply.sh');
+    const script = installScript({ platform: 'linux', format: 'AppImage', target, file, digest, pendingPath, log: path.join(dir, 'install.log'), pid: 2147483647, token: 'abc-123', version: '0.3.0' }).replace('/usr/bin/sha256sum', process.platform === 'darwin' ? '/usr/bin/shasum -a 256' : '/usr/bin/sha256sum');
+    await fs.writeFile(helper, script);
+    await run('/bin/sh', [helper]); assert.deepEqual(await fs.readFile(target), next); await assert.rejects(fs.access(pendingPath)); await assert.rejects(fs.access(file));
+    await fs.writeFile(file, 'tampered'); await fs.writeFile(pendingPath, '{}');
+    await assert.rejects(run('/bin/sh', [helper])); assert.deepEqual(await fs.readFile(target), next); assert.equal(await fs.readFile(pendingPath, 'utf8'), '{}');
+  } finally { await fs.rm(dir, { recursive: true, force: true }); }
+});
