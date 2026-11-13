@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+workspace/
+.DS_Store
+docs/*rea-evidence*
+*.pem.enc
+.env*
+release-assets/
