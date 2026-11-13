@@ -4,6 +4,14 @@
 
 Created by **Stefano Roman**. Dedicated repository: https://github.com/stefanoromang/just-direct-it .
 
+### Published 0.2.1 — final result
+
+- Public stable release: https://github.com/stefanoromang/just-direct-it/releases/tag/v0.2.1 . Published 2026-11-13 05:38:19 UTC.
+- Successful native workflow: https://github.com/stefanoromang/just-direct-it/actions/runs/43372922644 . macOS arm64, macOS Intel x64, Windows x64 and Ubuntu/Linux x64 build and packaged-app launch checks all passed. Ubuntu also successfully installed the generated Debian package and resolved its declared dependencies.
+- Five application artifacts are uploaded: Mac arm64/x64 ZIPs, Windows NSIS EXE, Debian DEB, Linux AppImage. The release additionally includes the Mac installation helper, SHA256SUMS and signed update manifest.
+- Post-publication verification fetched the public manifest, verified its Ed25519 signature using the public key shipped in the app, and matched the sizes and all five SHA-256 values to GitHub's uploaded-asset digests.
+- 19 local tests pass and the local 0.2.1 Mac package launches successfully. Broad customer installer/update lifecycle testing remains distinct from these checks. OS platform signing/notarization is still not configured.
+
 - **19 local unit/integration tests pass**, including signature tampering, asset/path validation, anti-rollback version comparison, daily/missed/future-clock schedules, download verification, idle installation deferral, oversized metadata rejection and failed-check retry behavior. A real POSIX installer helper replaces a controlled AppImage fixture and refuses a tampered package, including paths with spaces/apostrophes. Release assembly checks all five packages, Debian/AppImage architecture naming, and the signing secret's match to the pinned app key.
 - The initial v0.2.0 CI run successfully built and smoke-tested all four native OS/architecture combinations, then refused publication because the Debian filename used `amd64` instead of canonical `x64`. The v0.2.1 signing script normalizes both Debian `amd64` and AppImage `x86_64`; the new fixture covers this regression. No incomplete/unsigned v0.2.0 release was published.
 - The rebuilt local 0.2.1 Apple Silicon package passes its real packaged-app smoke test. An isolated fake `.app` update also passes the actual macOS helper: ditto extraction, bundle ID/version checks, replacement and cleanup. Reopening was deliberately suppressed for that fixture; no installed user app was replaced.
