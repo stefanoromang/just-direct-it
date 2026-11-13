@@ -2,7 +2,7 @@
 
 **Created by Stefano Roman. A local-first creative studio.**
 
-This is a working **0.2.0 alpha**, not a complete replacement for ChatCut Pro, CapCut Pro, Draw Things or Premiere. It combines independently implemented timeline editing, prompt-to-edit planning, model discovery and local generation adapters. No proprietary application code, artwork, paid effects or model credentials are bundled.
+This is a working **0.2.1 alpha**, not a complete replacement for ChatCut Pro, CapCut Pro, Draw Things or Premiere. It combines independently implemented timeline editing, prompt-to-edit planning, model discovery and local generation adapters. No proprietary application code, artwork, paid effects or model credentials are bundled.
 
 **Source:** https://github.com/stefanoromang/just-direct-it · **Downloads:** https://github.com/stefanoromang/just-direct-it/releases
 

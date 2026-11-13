@@ -1,14 +1,14 @@
-# Just Direct it 0.2.0
+# Just Direct it 0.2.1
 
 **Created by Stefano Roman.** Independent local-first creative studio, alpha release.
 
 ## Downloads
 
-- **macOS Apple Silicon:** `Just-Direct-it-0.2.0-mac-arm64.zip`.
-- **macOS Intel:** `Just-Direct-it-0.2.0-mac-x64.zip`.
-- **Windows x64:** `Just-Direct-it-0.2.0-win-x64.exe`, per-user installer.
-- **Debian/Ubuntu x64:** `Just-Direct-it-0.2.0-linux-x64.deb`.
-- **Linux x64:** `Just-Direct-it-0.2.0-linux-x64.AppImage`, per-user portable alternative.
+- **macOS Apple Silicon:** `Just-Direct-it-0.2.1-mac-arm64.zip`.
+- **macOS Intel:** `Just-Direct-it-0.2.1-mac-x64.zip`.
+- **Windows x64:** `Just-Direct-it-0.2.1-win-x64.exe`, per-user installer.
+- **Debian/Ubuntu x64:** `Just-Direct-it-0.2.1-linux-x64.deb`.
+- **Linux x64:** `Just-Direct-it-0.2.1-linux-x64.AppImage`, per-user portable alternative.
 
 The release includes an Ed25519-signed update manifest and SHA-256 checksums. Platform signing/notarization is not configured; macOS and Windows may display security warnings.
 
@@ -18,6 +18,7 @@ The release includes an Ed25519-signed update manifest and SHA-256 checksums. Pl
 - Cross-platform packaging and native-platform CI smoke tests.
 - Daily GitHub application-update checks while open, catch-up on launch, automatic verified download and safe idle installation. Work is saved first; active renders/downloads are never interrupted for an update.
 - Debian system installation triggers the normal PolicyKit administrator prompt. AppImage and user-owned Mac/Windows installations need no updater elevation.
+- Final save locks editing briefly before replacement; installer tests verify actual fixture replacement and corrupted-package refusal.
 
 ## Creative tools
 

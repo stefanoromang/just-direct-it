@@ -1,7 +1,7 @@
 {
   "name": "just-direct-it",
   "productName": "Just Direct it",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "A local-first AI film studio created by Stefano Roman",
   "author": { "name": "Stefano Roman", "email": "285315795+stefanoromang@users.noreply.github.com" },
