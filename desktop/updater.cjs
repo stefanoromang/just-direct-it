@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
-const { downloadFile, hashFile } = require('./models.cjs');
+const { downloadFile, hashFile } = require('./download.cjs');
 const { REPOSITORY, CHECK_INTERVAL, newer, due, verifyManifest, selectAsset, assetUrl, insideHome } = require('./update-policy.cjs');
 const { executable } = require('./process.cjs');
 const quote = s => `'${s.replaceAll("'", "'\\''")}'`;

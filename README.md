@@ -1,124 +1,130 @@
+<p align="center"><img src="assets/brand/logo.png" alt="Just Direct it app icon" width="148"></p>
+
 # Just Direct it
 
-**Created by Stefano Roman. A local-first creative studio.**
+### Your story. Your movie. You call the shots.
 
-This is a working **0.2.1 alpha**, not a complete replacement for ChatCut Pro, CapCut Pro, Draw Things or Premiere. It combines independently implemented timeline editing, prompt-to-edit planning, model discovery and local generation adapters. No proprietary application code, artwork, paid effects or model credentials are bundled.
+**Created by Stefano Roman Gunness · Free video editing · No account · No export watermark**
 
-**Source:** https://github.com/stefanoromang/just-direct-it · **Downloads:** https://github.com/stefanoromang/just-direct-it/releases
+Meet the **0.4.0 alpha**: a midnight-blue cinema look, your new clapperboard-and-camera icon, and twenty useful ways to get from “I have some clips” to “look what I made.” Still a video editor. Still no models to manage, no LLM connections, and no generation dashboard.
 
-## Windows, Debian Linux and macOS releases
+[**Get the app**](https://github.com/stefanoromang/just-direct-it/releases/latest) · [**What’s new: 20 tools**](docs/FEATURES-20-NEW.md) · [**Build & verification**](docs/VERIFICATION-0.4.md)
 
-GitHub Actions builds Windows x64 (per-user NSIS installer), Debian/Ubuntu x64 (`.deb`), Linux x64 (AppImage), macOS Apple Silicon and Intel (ZIP). Each platform runs unit checks and an actual packaged-app smoke test before publication. The release publishes only after all platforms succeed and an Ed25519-signed manifest is created.
+![Actual Just Direct it editor](docs/screenshots/editor.png)
 
-- **Windows:** run the `.exe` installer; it installs for your user without administrator elevation.
-- **Debian/Ubuntu:** install the `.deb` through your package manager; FFmpeg is a declared dependency. Administrator approval is normal for a system package.
-- **Linux AppImage:** put it in a writable folder inside your home directory, mark it executable, and launch it. Use this format for per-user self-updates without administrator approval.
-- **macOS:** extract the correct ZIP and put the app in `~/Applications`. The release's `install-mac.command` can do that and refuses to replace an existing installation.
+## Why Stefano made it — in three takes
 
-Windows/Linux packages provide the editor and model manager; they do not make macOS-only Draw Things inference available. Optional engine integrations still need compatible, separately installed engines.
+### 01 · Less “where is that button?”
+Stefano wanted the friendly feeling of classic Movie Maker: add a clip, move a scene, tell a story. Your first movie should not require a training course. So the path stays simple: **Add media → Arrange → Captions → Finish.**
 
-## Automatic application updates
+### 02 · More making. Fewer paywalls.
+Captions, clear sound and a good-looking export belong in the everyday toolkit—not behind a surprise upgrade button. The goal is useful local editing: **no account, no subscription, no watermark.** Bring media you have the rights to use; keep the creative energy.
 
-The packaged app checks the official GitHub release **daily while open**, catches up on launch, and retries failed checks after an hour. This exceeds the requested once-every-two-weeks schedule. Nothing runs while the app is closed; a missed check runs after the next launch with internet access.
+### 03 · You call the shots.
+The app does the busywork; you make the decisions. Originals stay safe, Undo welcomes experiments, and the final movie stays on your computer. **A little less software wrestling. A little more “roll credits.”**
 
-Newer releases download automatically. The app verifies a pinned **Ed25519 signature** and each asset's **SHA-256** before installing. After 60 seconds idle with no active work, it saves the timeline, waits for pending writes, closes, applies the update and reopens. Playback and user activity defer automatic installation; queued updates can also install on safe close. Engine settings has **Check for app updates** and **Install ready update**.
+*This three-step mission is written from Stefano’s brief for the app, not an invented personal biography or a quotation.*
 
-System-installed Debian packages use the OS's **PolicyKit administrator prompt** to run `dpkg`; the app never bypasses that permission. AppImage updates do not elevate. Mac/Windows self-updates require user-writable installations inside the home folder. macOS system `/Applications` installs should be moved to `~/Applications` for this updater. A cancelled Debian authorization can leave the old version installed; relaunch and approve the next update attempt.
+## Twenty fresh ways to keep the edit moving
 
-The release-signing private key is a GitHub Actions secret, with a local OS-encrypted recovery copy outside the repository. The app ships only the public verification key. Platform signing/notarization is separate and not configured. App updates do not download new model weights automatically.
+| Find your rhythm | Keep your flow | Finish with confidence |
+|---|---|---|
+| Search/filter/sort media | Select, duplicate and remove scenes in batches | Pre-export checks |
+| Separate source preview | Copy a look, paste it across scenes | YouTube / Shorts / square presets |
+| Roomy or compact storyboard | Loop, before/after and safe-area guides | Source-frame PNG + edited-mix WAV |
+| 2 / 4 / 6 second pacing shortcuts | Search saved movie projects | Caption overlap/end-time checks |
 
-## Open on this Mac
+The exact twenty additions—and their boundaries—are [listed here](docs/FEATURES-20-NEW.md). The searchable inventory has **120 granular entries**, with ten unfinished advanced systems clearly labeled **Planned**. Honest tools beat imaginary checkmarks.
 
-Open **`release/mac-arm64/Just Direct it.app`**. This Apple Silicon build is unsigned and not notarized; macOS may require your explicit approval to open it. No system installation or automatic launch service was created.
+<details><summary><strong>More screenshots: captions, export and the creator story</strong></summary>
 
-From source (Node 22+):
+![Caption editing](docs/screenshots/captions.png)
+![Friendly export presets](docs/screenshots/export.png)
+![The three-step creator story inside the app](docs/screenshots/story.png)
+
+</details>
+
+Scenic media in these **real Electron screenshots** are temporary Unsplash fixtures, not generated output or user footage. Interface and logo are the actual shipped design; screenshots are recreated by `node scripts/screenshots.cjs`.
+
+---
+
+## The everyday toolkit
+
+**Repository:** https://github.com/stefanoromang/just-direct-it · **Downloads:** https://github.com/stefanoromang/just-direct-it/releases
+
+## Video editing only
+
+The model library, model downloads, Hugging Face browser, Draw Things integration, LLM/provider connections, AI director and image/video generation were **removed** in 0.3.0. No background catalog refresh, folder scan for models, or cloud-provider request remains. Old imported/generated media is treated as ordinary media and is preserved. Previously downloaded model files are not deleted or accessed by the editor.
+
+Automatic speech captions remain an **integrated editing tool**. Their fixed offline components ship in the installer—no picker, separate setup or in-app model download.
+
+## Make a movie
+
+1. **Add media:** choose videos/photos. They go straight into the storyboard. Originals stay unchanged. Add a separate audio file in Music & sound if needed.
+2. **Arrange:** choose a scene; use Earlier/Later, trim, split or duplicate. Undo/Redo lets you try things safely.
+3. **Captions:** choose your audio source and spoken language, then **Make captions from audio**. Correct recognition errors. Style/size/position apply to the whole caption track.
+4. **Finish:** choose shape, look and transitions. **Save my movie** exports a new MP4 without replacing an existing file.
+
+### Included tools
+
+- Sequential storyboard editing: import, add all, trim start/duration, split, remove-before/after-playhead, duplicate, reorder, reset trim, delete without changing source media.
+- Undo/redo, autosave and named project snapshots. Last-second edits are flushed before safe close/update.
+- Playback speed 0.25×–4× with audio pitch preservation, reverse, 90° rotation, mirroring, fit/fill framing, gentle photo zoom.
+- Brightness, contrast, saturation; six whole-movie looks; sharpen, blur, vignette, grain, pixelation and basic shake reduction. Preview effects are approximate.
+- Fifteen transition choices including straight cut; adjustable crossfade/transition length; scene fades.
+- Scene mute/volume, soundtrack start/volume/fades, looping music, sidechain music ducking, steady-noise reduction, basic speech enhancement and a −16 LUFS normalization target.
+- Pause detection with a review step before removing quiet sections. This is amplitude-based silence detection, not semantic speech understanding.
+- Built-in offline automatic captions, full-source or edited-movie/voiceover recognition, language detection/selection, manual captions and SRT import.
+- Caption timing/text edits, block split/merge, shift all, case conversion, find/replace, shared styles/position/size and visibility. Approximate split-block timing must be reviewed.
+- Title overlays, name labels, closing-credit text, private notes and timeline reminders.
+- 16:9, 9:16, 1:1, 4:5 and 4:3 shapes. MP4 H.264/AAC exports at 720p, 1080p or 2160p; 24/30/60 fps; draft/balanced/high-quality settings. Burned-in or switchable captions plus SRT sidecar. SRT/VTT/transcript downloads.
+- Large text, high contrast, reduced interface motion, visible keyboard focus, accessible dialogs, labeled controls and keyboard reordering. No dragging required. Common controls are at least 44px high in the main editor.
+- **Find a tool:** a 120-item editing checklist, including twenty additions in this revision. Ten unfinished advanced systems remain explicitly **Planned**. It is not a measured popularity ranking.
+
+### What is not finished
+
+Layered compositing, green-screen UI, background removal, tracking, multicam sync, keyframe curves, speed ramps, screen/webcam recording, animated word highlighting and preview proxies are planned, not implemented. No proprietary CapCut templates, stock media, effects code or paid service is unlocked. This alpha is not full CapCut/Premiere parity.
+
+Preview shows source cuts, transforms, approximate looks and text. Final transitions, per-scene fades/effects, music ducking and cleanup are rendered on export. Reverse preview seeks backward rather than decoding reversed playback in real time. Inspect the exported file before publishing. Speech recognition can mishear names; it does not guarantee perfect words or word-level timing.
+
+## Installation
+
+- **Mac:** extract the correct Apple Silicon/Intel ZIP into `~/Applications`. `scripts/install-mac.command` refuses an existing destination. Local installation: `~/Applications/Just Direct it.app`.
+- **Windows x64:** per-user NSIS `.exe` installer.
+- **Debian/Ubuntu x64:** `.deb`, installed using your package manager. FFmpeg is a declared dependency.
+- **Linux x64:** AppImage in a user-writable home folder; mark it executable. Requires FUSE or your platform's AppImage extraction mechanism.
+
+FFmpeg and FFprobe are still separate requirements on Mac/Windows/AppImage (standard `PATH` lookup). This Mac already has them. Speech caption engine and its fixed speech data are bundled; nothing speech-related needs a user download. The portable CPU caption engine is built from pinned/checksummed whisper.cpp source on each platform. No system driver, service or privileged engine installer is created.
+
+Packages are **unsigned/not notarized at OS level**; macOS/Windows may show security warnings. Release-update signing is a separate Ed25519 mechanism.
+
+## Automatic app updates
+
+The installed app checks the official GitHub release daily while open, catches up on launch, and retries failed checks after an hour. Signed, SHA-256-verified updates download automatically. Installation waits until the app is idle and active jobs finish; it saves before closing/restarting. Nothing runs while the app is closed. The updater does not provide a general download tool.
+
+Mac/Windows self-updates require writable user installations. Debian system updates use normal PolicyKit approval; AppImage updates need no elevation. The signing private key is a GitHub Actions secret with an OS-encrypted recovery copy outside the repository. Only the verification public key ships in the app.
+
+## Data and compatibility
+
+- Current data: `workspace/` for source runs; normally `~/Library/Application Support/Just Direct it/studio/` in the packaged Mac app.
+- Old 0.2.x workspace metadata gets a local backup before migration. Existing source assets and external model folders are not deleted. Current editor projects use schema 2; **do not open new projects in old 0.2.x apps**, which do not understand the extra edits.
+- Imported files are copied and consume disk. Project snapshots reference the shared workspace media; they are not portable all-in-one bundles.
+- One active job, up to 100 visual scenes, one music/voiceover track, 100 title overlays, 5,000 caption blocks, 300 reminders. Undo history is bounded/in-memory. No destructive media cleanup UI.
+- No analytics, credentials or cloud-media upload. Outside build/test tooling, network access is only application-release checking/downloading.
+- Render/caption scratch is removed on normal completion, error or cancellation. Jobs do not resume after quitting. Abrupt power loss can leave scratch files.
+
+## Build & check
+
+Node 22+, CMake and a C/C++ compiler are required to build the bundled caption engine from source. Build tools and speech data are fetched at **build time**, not through the editor UI.
 
 ```sh
 npm ci
+npm run build:captions
+npm test
+npm run test:desktop
 npm start
 ```
 
-`npm run dev` provides a clearly labeled browser interface preview only. Use the Electron app for real files, hardware inspection, engines and exports.
+`npm run dev` is an explicitly labeled browser interface preview. `npm run package:mac` builds a local Mac app. `dist:mac`, `dist:win`, `dist:linux` build release files on their native OS. GitHub Actions gates publication on every platform, packaged launch checks, Debian installation and the signed manifest.
 
-Your existing `Stefano Roman Guness - JUST SERVER IT` project was not modified. This project is self-contained; installed engines and user-selected external model folders are runtime integrations, not source dependencies on another project.
-
-## What works
-
-- Import video, image and audio files into a private workspace, without moving or replacing originals.
-- Assemble a sequential visual timeline; trim, split, reorder and remove shots. Add one soundtrack and preserve source audio.
-- 15 transition choices (including straight cuts), six color looks, slow push-in motion for stills, landscape/portrait/square output.
-- Local rules director: instructions such as **“cinematic, vertical, smooth fades, trim each shot to 3 seconds”** produce a reviewable plan. Nothing changes until **Apply**. Plans are rejected when the timeline changed during planning.
-- Online directors: dynamically list connected OpenCode models, including reported free tiers and your connected CollectivIQ, OpenAI, Google, xAI or Anthropic providers. Requests require confirmation; no fallback to a paid model.
-- Local LLM director adapter: discover already-installed Ollama models at `127.0.0.1:11434`. No automatic model pulls. The non-LLM rules director works completely offline.
-- **789 model catalog entries** in the bundled snapshot: Draw Things built-in, curated and community model metadata, deduplicated by file. Manual refresh and launch checks (when metadata is older than 24 hours) check the live feeds. Weights never auto-download. This is not “every model on the internet.”
-- CPU, physical memory, architecture, available disk and macOS GPU/Metal inventory. Three model suggestions per task use existing weights and conservative memory estimates. Prompt routing suggests three alternatives and prioritizes typography models for text-heavy requests.
-- Scan existing model folders, choose a download folder, download registered model dependencies with published SHA-256 verification, progress and cancellation. Existing files are not overwritten. Cancelled partial files are removed; verified dependencies already completed are retained.
-- Hugging Face repository search and downloads of eligible public safetensors/GGUF files with real published LFS SHA-256 values. Files whose checksums are gated/redacted are not offered. **Storage is not engine compatibility.** Only the first tree page is displayed.
-- Local image generation through an independently installed Draw Things HTTP API. A real FLUX.2 klein generation was verified on this Mac.
-- LTX-2.3 distilled video adapter for an independently installed official `draw-things-cli`. Other video families need dedicated, tested workflows.
-- Manual captions, SRT import, burn-in captions or editable MP4 subtitle tracks, and an SRT sidecar.
-- Offline auto-caption adapter using independently installed `whisper-cli` plus a selected whisper.cpp model.
-- FFmpeg H.264/AAC export at 720p, 1080p or 2160p, with unique output filenames. Single-pass normalization targets −16 LUFS. 4K output is not AI restoration.
-- Technical source checks for black/frozen segments (first 120 seconds), basic dimensions/codec reporting, and explicit human-review limitations.
-- Autosaved current timeline and named timeline snapshots. Rendering scratch is deleted after success/failure/cancellation.
-
-## Engine setup
-
-Nothing is installed system-wide automatically.
-
-| Tool | What it enables | Status on the development Mac |
-|---|---|---|
-| `ffmpeg` + `ffprobe` on PATH | Import inspection, rendering, export, technical checks | Found; real exports tested |
-| Draw Things HTTP on `http://127.0.0.1:7860` | Local image generation | Connected; real PNG generated |
-| Official `draw-things-cli` on PATH | LTX-2.3 distilled video generation | Not installed; adapter not end-to-end tested |
-| `whisper-cli` + whisper.cpp `.bin` model | Offline automatic captions | Not installed; adapter not end-to-end tested |
-| OpenCode on PATH with providers connected | Online director model discovery/planning | Discovery verified; one free-tier generation returned HTTP 502 |
-| Ollama local server + downloaded text model | Local LLM director | Adapter not end-to-end tested |
-
-**Draw Things images:** enable the HTTP API in Draw Things and bind it to localhost. In Engine settings, test the connection. HTTP generation uses Draw Things’ registered model IDs and model folder: merely selecting another weight folder in this app does not register that architecture with Draw Things. Use the original engine’s import/registration process. The CLI requires the model and its dependencies together in one model folder.
-
-**Video/captions:** Engine settings link to the official Draw Things CLI and whisper.cpp documentation. Install them yourself using the official instructions, then refresh/restart. No huge model download or engine installation was performed during this build.
-
-**Online models:** connect providers in OpenCode, then choose **Load my OpenCode models**. Model-list settings may contain secrets internally; this app strips them before returning metadata to the renderer. Cloud requests go through OpenCode’s stateless generate endpoint, not an unrestricted tool-running agent. Free availability and rate limits can change. A ChatGPT/Gemini subscription does not necessarily include API usage.
-
-## First film
-
-1. Import footage or generate an image.
-2. In **Media**, press **+** to add visual shots or an audio soundtrack.
-3. Select a timeline shot to trim/reorder it. Use the playhead for splitting.
-4. Describe an edit in **AI director**. Review the plan and choose **Apply these edits**.
-5. Add/import/review captions **after** the cut is stable. Re-time them after timeline edits.
-6. Preview the sequence. Preview is approximate: it shows source cuts and CSS looks, not the final FFmpeg transition/motion/audio mix.
-7. Export and review the exported file outside the editor before publishing.
-
-## Storage, privacy and safety
-
-- Development data: `workspace/` inside this project. Packaged app: Electron’s per-user application support folder, normally `~/Library/Application Support/Just Direct it/studio/`.
-- Imported assets are copied; project snapshots reference the workspace’s shared media library. Snapshots are **not** standalone portable project bundles.
-- No analytics or developer account. Local generation goes to loopback. Catalog refreshes contact Draw Things and GitHub. Hugging Face searches/downloads contact Hugging Face/CDN hosts.
-- Online planning sends the prompt and timeline metadata, including names, captions and durations, only after consent. It does not upload media file contents in this build. Provider data policies still apply.
-- Checksums establish agreement with the publisher’s digest, not independent model trust, license compliance or runtime safety. Existing local files are presence/size checked, not fully rehashed on every launch.
-- Credentials are managed by OpenCode; no API keys are embedded in source, renderer or packaged app. Do not share your OpenCode configuration or raw model-list output.
-- No shell interpolation of prompts or media paths. Electron renderer is sandboxed with context isolation; IPC validates the main frame. File requests can access registered assets only.
-- Download cancellation is not byte-resumable; retry starts the current file again. Jobs do not resume after quitting. Cancelling a sent HTTP/cloud request cannot guarantee the other application/provider stops computing.
-- Alpha limits: one running job, sequential single-track visual editing, one soundtrack, up to 100 shots, no automatic multi-layer compositor. Large imported media is copied and consumes disk. No destructive media cleanup UI is supplied yet.
-
-## What is not implemented
-
-Universal inference for all model architectures, automatic model conversion/registration, unattended engine installation, automatic full pipeline downloads from arbitrary hosts, automatic paid API access, speech generation/music synthesis, face/hand/anatomy certification, automatic visual defect repair, lip sync, multicam editing, motion tracking, keyframe curves, chroma key UI, AI background removal, sophisticated noise isolation, stabilization UI, branded premium effect/template libraries, advanced masking, arbitrary multi-layer compositing, production plugin compatibility and guaranteed cinematic quality.
-
-SeedVR2 appears as enhancement weights in the model library; its conditioned enhancement workflow is not exposed yet. Every creative result still needs human review. “Two arms/two legs, perfect fingers, realistic walking every time” is not a defensible guarantee for current generative models.
-
-## Checks and research
-
-```sh
-npm test
-npm run test:desktop
-npm run catalog:refresh
-npm run package:mac
-npm audit --omit=dev
-```
-
-`tests/live-engines.cjs` is an explicit integration check: it generates one local image and submits one free-tier online director request. It is **not** part of the normal test suite and should not be run if you do not want those calls.
-
-See [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/RESEARCH.md`](docs/RESEARCH.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). REA evidence is retained in compressed JSON under `docs/`. Screenshots show the actual alpha interface, not a promised finished feature set.
+See [current verification](docs/VERIFICATION-0.4.md), [editor feature research](docs/EDITOR-RESEARCH-2026-11.md), [twenty additions](docs/FEATURES-20-NEW.md), [baseline inventory](docs/FEATURES-100.md), [brand guide](docs/BRAND.md) and [third-party licenses](THIRD_PARTY_NOTICES.md). Historical REA research under `docs/RESEARCH.md` documents an earlier scope only; it does not describe current integrations.

@@ -31,6 +31,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Build bundled offline caption engine
+        run: npm run build:captions
       - name: Install Linux test renderer
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libfuse2t64 xvfb
@@ -84,5 +86,5 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           test "$TAG" = "v$(node -p 'require("./package.json").version')"
-          gh release create "$TAG" release-assets/* scripts/install-mac.command --title "Just Direct it $TAG — Stefano Roman" --notes-file docs/RELEASE_NOTES.md --verify-tag --draft
+          gh release create "$TAG" release-assets/* scripts/install-mac.command --title "Just Direct it $TAG — Stefano Roman Gunness" --notes-file docs/RELEASE_NOTES.md --verify-tag --draft
           gh release edit "$TAG" --draft=false --latest

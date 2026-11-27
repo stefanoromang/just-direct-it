@@ -1,12 +1,18 @@
 {
   "name": "just-direct-it",
   "productName": "Just Direct it",
-  "version": "0.2.1",
+  "version": "0.4.0",
   "private": true,
-  "description": "A local-first AI film studio created by Stefano Roman",
-  "author": { "name": "Stefano Roman", "email": "285315795+stefanoromang@users.noreply.github.com" },
+  "description": "Your story. Your movie. An easy, free video editor by Stefano Roman Gunness.",
+  "author": {
+    "name": "Stefano Roman Gunness",
+    "email": "285315795+stefanoromang@users.noreply.github.com"
+  },
   "homepage": "https://github.com/stefanoromang/just-direct-it",
-  "repository": { "type": "git", "url": "https://github.com/stefanoromang/just-direct-it.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stefanoromang/just-direct-it.git"
+  },
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -14,26 +20,93 @@
     "start": "npm run build && electron .",
     "test": "node --test tests/*.test.cjs",
     "test:desktop": "npm run build && node tests/desktop.cjs",
-    "catalog:refresh": "node scripts/catalog.mjs",
+    "build:captions": "node scripts/build-captions.mjs",
     "package:mac": "npm run build && electron-builder --mac dir",
     "dist:mac": "npm run build && electron-builder --mac zip",
     "dist:win": "npm run build && electron-builder --win nsis",
     "dist:linux": "npm run build && electron-builder --linux deb AppImage",
     "sign:release": "node scripts/sign-release.mjs"
   },
-  "dependencies": { "lucide": "^0.468.0" },
-  "devDependencies": { "electron": "^42.0.0", "electron-builder": "^26.18.0", "playwright": "^1.58.0", "vite": "^6.4.0" },
+  "dependencies": {
+    "lucide": "^0.468.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.18.0",
+    "playwright": "^1.58.0",
+    "vite": "^6.4.0"
+  },
   "build": {
     "appId": "ai.collectiviq.justdirectit",
     "productName": "Just Direct it",
-    "copyright": "Copyright © 2026 Stefano Roman",
+    "copyright": "Copyright © 2026 Stefano Roman Gunness",
+    "icon": "assets/brand/icon.png",
     "artifactName": "Just-Direct-it-${version}-${os}-${arch}.${ext}",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "desktop/**/*", "assets/catalog.json", "package.json"],
-    "mac": { "category": "public.app-category.video", "target": ["zip"] },
-    "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": true, "perMachine": false, "allowElevation": false, "runAfterFinish": true, "deleteAppDataOnUninstall": false },
-    "linux": { "target": ["deb", "AppImage"], "category": "AudioVideo", "maintainer": "Stefano Roman <285315795+stefanoromang@users.noreply.github.com>", "executableName": "just-direct-it" },
-    "deb": { "depends": ["libgtk-3-0", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libasound2", "libgbm1", "ffmpeg", "policykit-1"] }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "engine/${os}-${arch}",
+        "to": "caption-engine",
+        "filter": [
+          "whisper-cli*",
+          "ggml-base-q5_1.bin",
+          "whisper-LICENSE.txt",
+          "whisper-manifest.json",
+          "speech-LICENSE.txt"
+        ]
+      }
+    ],
+    "mac": {
+      "icon": "assets/brand/icon.icns",
+      "category": "public.app-category.video",
+      "target": [
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "assets/brand/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "maintainer": "Stefano Roman Gunness <285315795+stefanoromang@users.noreply.github.com>",
+      "executableName": "just-direct-it"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libasound2",
+        "libgbm1",
+        "ffmpeg",
+        "policykit-1"
+      ]
+    }
   }
 }

@@ -1,28 +1,28 @@
 # Third-party notices
 
-Just Direct it is independently authored by **Stefano Roman**. ChatCut, CapCut, Draw Things, OpenCode, Ollama, model names and provider names are trademarks of their owners. No affiliation or endorsement is claimed.
+Just Direct it is independently authored by **Stefano Roman Gunness**. No affiliation with CapCut, ChatCut, Microsoft or other reference editors is claimed.
 
-## Distributed runtime dependencies
+## Distributed components
 
-- Electron / Chromium / Node.js: their upstream licenses and notices are retained in the packaged Electron distribution. Electron is MIT; Chromium contains components with multiple open-source licenses.
-- Lucide icons: ISC license, https://github.com/lucide-icons/lucide . No reference-product logo or artwork is bundled.
+- Electron / Chromium / Node.js retain upstream licenses/notices in the application distribution. Electron is MIT; Chromium includes multiple licensed components.
+- Lucide icons: ISC, https://github.com/lucide-icons/lucide . No third-party editor artwork/logo/template packs are bundled.
+- Application logo/icon: user-supplied cinema artwork, cropped and resized locally, with original and prepared assets in `assets/brand/`. No generated replacement is used.
+- Repository screenshots: actual Electron interface using temporary scenic fixtures from Unsplash. No stock footage/images are bundled as an editor asset pack. Screenshot capture script records the image URLs; fixture files are deleted afterward.
+- whisper.cpp caption engine: MIT, https://github.com/ggml-org/whisper.cpp , pinned v1.8.4. Its LICENSE and build provenance are bundled alongside the portable engine.
+- Whisper speech data (base multilingual, ggml q5_1 conversion): MIT, OpenAI, https://github.com/openai/whisper and https://huggingface.co/ggerganov/whisper.cpp . A fixed 59,707,625-byte speech component is shipped solely for built-in offline captions. Its SHA-256 is verified during build and before recognition; OpenAI's license ships as `speech-LICENSE.txt`.
 
-## Build and verification dependencies
+This fixed caption implementation is not a model-management feature. There is no in-app model download/selection, generative engine, LLM provider connection or universal inference runtime.
 
-- Vite: MIT.
-- Playwright: Apache-2.0.
-- electron-builder and its transitive tools: upstream licenses in `node_modules/` and `package-lock.json`. They are build tooling, not a service the app exposes to untrusted remote users. See `docs/VERIFICATION.md` for audit results.
+## External media tools
 
-## External engines—not bundled
+FFmpeg/FFprobe are not bundled; their independently installed builds/licenses apply. Debian declares an FFmpeg package dependency. No Draw Things, OpenCode, Ollama or other generation-service binary is integrated/distributed in this version.
 
-FFmpeg/FFprobe, Draw Things / draw-things-cli, whisper.cpp, OpenCode and Ollama are independently installed programs or services. Their licenses govern their distribution and use. This package does not distribute their binaries or auto-install them.
+## Build and verification
 
-Draw Things community source is GPL-v3 with additional explanatory licensing guidance from its authors. This project does not incorporate its Swift generation implementation or bundle/download its inference server automatically. It communicates with separately installed engines and extracts only model identifiers, dependency filenames, names, checksum facts and descriptive catalog metadata for interoperability. The catalog retains author/copyright/Hugging Face references where supplied. Consult upstream terms before redistributing catalog descriptions or substantially deep-integrating/bundling a GPL engine.
+Vite (MIT), Playwright (Apache-2.0), axe-core/axe Playwright integration (MPL-2.0 where applicable), and electron-builder retain upstream licenses in their packages. Development dependencies are not exposed as a network service by the editor.
 
-Model weights are not bundled. Each weight has its own license, restrictions and acceptable-use terms. “Downloadable” does not mean unrestricted commercial use. Users review those terms before starting downloads. Publisher-supplied metadata is not legal advice.
+## Historical research
 
-## Research evidence
+Raw local REA evidence of user-installed target apps remains excluded from the public repository/distributions. The historical findings report is for provenance, not a claim of current integrations or permission to copy proprietary code. Former catalog/model-engine implementation was removed in 0.3.0 at the user's request.
 
-The local `docs/chatcut-rea-evidence.json.gz` is read-only analysis evidence of a user-installed application, retained for this development investigation. It may contain recovered target strings and source-derived graph data. It is not part of the packaged application and should not be published as an application asset or used to copy proprietary implementation.
-
-No API keys, user media, proprietary template packs, fonts, music or paid stock assets are bundled.
+No API keys, user media, paid templates, fonts, music or stock assets are bundled. Users supply rights-cleared media.

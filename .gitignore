@@ -7,3 +7,4 @@ docs/*rea-evidence*
 *.pem.enc
 .env*
 release-assets/
+engine/

@@ -1,0 +1,29 @@
+# 0.4.0 · brand and twenty-tool verification
+
+## Scope
+
+The supplied logo is used in the actual editor and configured as macOS/Windows/Linux icons. Brand colors follow its midnight-blue/cyan/coral character. Creator credit is **Stefano Roman Gunness**. The three-step mission story follows the user's prior brief; no fabricated biography, quotation, customers or testimonials.
+
+Twenty additions are enumerated in `FEATURES-20-NEW.md`. The feature finder now has 120 granular entries, including the original ten explicitly planned advanced systems. This is not a claim of 120 complete new professional editor systems.
+
+The earlier uncommitted editor-only 0.3.0 changes are included in this publication. Model libraries, downloads, provider connections, catalogs, generation and LLM tools remain removed. Fixed offline speech-caption components remain bundled.
+
+## Local checks
+
+- **23 unit/integration tests pass**: real offline recognition, project-boundary checks, subtitle timing/literal escaping, FFmpeg picture/sound/text processing, real PNG frame export, real 48 kHz stereo audio export, multi-scene/clipboard/pacing/media-filter helpers, creator-story shape, and signed-updater/release fixtures.
+- Actual Easy editor smoke test passes: import → storyboard → undo/redo → speed/mirror → title/captions → accessible export dialog → actual MP4 export → safe-close persistence.
+- Actual twenty-tool smoke test passes for media search/sort/source preview, multiselect/duplication, copy/paste look, loop/compare/guides, pacing, compact layout, export preflight/presets, saved-project search and creator story.
+- axe-core scans: zero violations in the earlier empty/caption/large-high-contrast/export/settings surfaces; new creator settings have no serious/critical violations. This is not a full manual screen-reader certification.
+- Actual Electron screenshots, not UI mockups: `docs/screenshots/editor.png`, `captions.png`, `export.png`, `story.png`, `mobile.png`. Scenic photos are temporary Unsplash test media, not generated outputs or user footage. Those media and temporary render files are removed after capture.
+- Source artwork/icon dimensions and package resources are checked separately during packaging. The source crop/mask is reproducible using `scripts/prepare-brand.py`.
+- Local Apple Silicon package builds and launches with `CFBundleIconFile=icon.icns`. Packaged test verifies the creator credit, offline caption readiness and rejection of removed model/generation commands. Native Windows/Linux/Intel builds are validated by the publication workflow rather than assumed from this Mac result.
+
+## Known limits
+
+- Preview remains source-cut plus approximate transforms/grade/text, not the final crossfade/effect/mixed-audio render. Before/after is original-picture comparison only.
+- Caption/title times need review after scene removals, reordering or pacing changes. No implicit retiming is claimed.
+- Still images export the source frame. WAV export is a PCM container, but enabled filters/normalization intentionally process the audio; it is not an untouched source master.
+- Single visual sequence, one soundtrack, bounded undo history and the documented project limits remain. Complex compositing/tracking/keyframes/background removal stay planned.
+- FFmpeg/FFprobe remain external tools on Mac/Windows/AppImage. The portable caption engine and fixed speech data ship inside the app; no runtime setup/model download.
+- OS signing/notarization is not available. Signed application-update manifests are separate.
+- Native-platform CI and final release/publication results are recorded after completion, not inferred from local checks.

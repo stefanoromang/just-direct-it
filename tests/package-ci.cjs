@@ -10,13 +10,14 @@ const assert = require('node:assert/strict');
   try {
     app = await electron.launch({ executablePath: path.resolve(binary), args: process.platform === 'linux' ? ['--no-sandbox'] : [], env: { ...process.env, JDI_DATA_DIR: tmp, JDI_DISABLE_UPDATES: '1' }, timeout: 60000 });
     const page = await app.firstWindow();
-    await page.getByRole('heading', { name: 'Film preview', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Your movie, made simple.', exact: true }).waitFor();
     const r = await page.evaluate(async () => await window.studio.call('bootstrap'));
-    assert.equal(r.ok, true); assert.ok(r.data.catalog.count >= 789);
+    assert.equal(r.ok, true); assert.equal(r.data.captionsReady, true); assert.equal(r.data.catalog, undefined); assert.equal(r.data.recommendations, undefined);
     const u = await page.evaluate(async () => await window.studio.call('updateStatus'));
-    assert.equal(u.data.creator, 'Stefano Roman'); assert.equal(u.data.version, require('../package.json').version);
-    await page.getByRole('button', { name: 'Engine settings', exact: true }).click();
+    assert.equal(u.data.creator, 'Stefano Roman Gunness'); assert.equal(u.data.version, require('../package.json').version);
+    for(const action of ['models','onlineModels','generate','routeModels','download','searchHuggingFace','setupCaptions']) { const blocked=await page.evaluate(async a=>window.studio.call(a,{}),action);assert.equal(blocked.ok,false); }
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('heading', { name: 'Application updates', exact: true }).waitFor();
-    console.log(`PASS: packaged ${process.platform}/${process.arch}, catalog, IPC, creator credit and update controls.`);
+    console.log(`PASS: packaged video editor ${process.platform}/${process.arch}, built-in captions, no model/generation IPC, creator credit and update controls.`);
   } finally { if (app) await app.close().catch(() => {}); await rm(tmp, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
