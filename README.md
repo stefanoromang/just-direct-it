@@ -375,14 +375,14 @@ npm run test:desktop
 npm start
 ```
 
-`npm run dev` serves a clearly labeled **browser interface preview**. It is not the full desktop editor and cannot use desktop filesystem/IPC features.
+`npm run dev` serves a clearly labeled **browser interface preview**. It is not the full desktop editor and cannot use desktop filesystem/IPC features. On headless Linux, run desktop tests with `xvfb-run -a npm run test:desktop`.
 
 | Command | Purpose |
 |---|---|
 | `npm run build` | Build the interface with Vite |
 | `npm run build:captions` | Build/checksum the pinned portable caption engine and bundle its fixed data |
 | `npm test` | Run unit and media/security integration fixtures |
-| `npm run test:desktop` | Run actual Electron editing/accessibility/export checks |
+| `npm run test:desktop` | Run the Easy editor, twenty-tool and migration suites sequentially in Electron |
 | `node tests/complete-desktop.cjs` | Exercise the new media/batch/preview/export tools |
 | `node tests/editor-migration.cjs` | Check legacy migration and source-file preservation |
 | `npm run package:mac` | Build a local Mac application directory |
@@ -390,16 +390,19 @@ npm start
 | `npm run dist:win` | Build a Windows NSIS installer on Windows |
 | `npm run dist:linux` | Build Debian and AppImage packages on Linux |
 | `npm audit --omit=dev` | Audit runtime dependencies |
+| `npm audit` | Audit all dependencies, including packaging tools |
 
-Some local UI/asset scripts assume the development Mac’s approved scratch path and tooling. Brand preparation additionally uses Python/Pillow and macOS `iconutil`; existing prepared icons are included for normal builds. Screenshot recreation uses network-fetched fixtures and local FFmpeg/Electron, then removes the temporary media.
+Desktop tests use `OPENCODE_TMP_DIR` when set, otherwise the operating system’s temporary directory. Test screenshots and fixtures stay there and are removed after each run; checked-in screenshots are not overwritten. Some asset-preparation scripts still assume the development Mac’s tooling. Brand preparation additionally uses Python/Pillow and macOS `iconutil`; existing prepared icons are included for normal builds. Screenshot recreation uses network-fetched fixtures and local FFmpeg/Electron, then removes the temporary media.
 
 ### How releases are checked
 
-GitHub Actions builds on native Mac Apple Silicon, Mac Intel, Windows and Linux runners. Publication is gated on package builds, tests, packaged-app launch checks, Debian installation and signed-manifest assembly.
+GitHub Actions builds on native Mac Apple Silicon, Mac Intel, Windows and Linux runners. Publication is gated on the full dependency audit, unit/integration tests, all three desktop editing/accessibility/export/migration suites, package builds, packaged-app launch checks, Debian installation and signed-manifest assembly. Media tools are installed explicitly on every platform.
 
 For v0.4.0, all platform jobs and publication passed. The published manifest signature was independently checked against the app-pinned key, and all five package hashes/sizes matched GitHub’s uploaded-asset digests. See the [verification record](docs/VERIFICATION-0.4.md) and [successful workflow](https://github.com/stefanoromang/just-direct-it/actions/runs/46085466195).
 
 Local verification recorded **23 unit/integration tests**, actual editing/export smoke tests and automated accessibility checks. This establishes the tested scope, not exhaustive customer-machine or every-feature certification. OS signing/notarization and broader manual accessibility/long-form 4K testing remain open.
+
+Post-review fixes add fade-validation regression coverage for splits and pause removal, plus a real UI split-and-save check. Fade lengths are capped to each shortened scene’s output duration so these edits remain saveable. The packaging dependency override pins affected `minimatch` versions to patched **11.0.1** until upstream packaging dependencies adopt the fix.
 
 ### Useful project folders
 

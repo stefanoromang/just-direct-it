@@ -1,6 +1,11 @@
 export const outputDuration = clip => clip.duration / (clip.speed || 1);
 export const overlapFor = project => project.transition === 'cut' || project.clips.length < 2 ? 0 : Math.min(project.transitionDuration ?? 0.4, ...project.clips.map(c => outputDuration(c) / 3));
 export const durationOf = project => project.clips.reduce((n, c) => n + outputDuration(c), 0) - overlapFor(project) * Math.max(0, project.clips.length - 1);
+export function clampFades(clip) {
+  const max = Math.min(5, outputDuration(clip) / 2);
+  clip.fadeIn = Math.min(clip.fadeIn || 0, max);
+  clip.fadeOut = Math.min(clip.fadeOut || 0, max);
+}
 export function locate(project, time) {
   let start = 0;
   for (const clip of project.clips) { if (time < start + outputDuration(clip)) return { clip, local: time - start, start }; start += outputDuration(clip) - overlapFor(project); }
@@ -20,6 +25,7 @@ export function splitClip(project, id, position, assets, uuid) {
   if (clip.reverse) throw new Error('Turn off Reverse before splitting this scene.');
   const next = { ...structuredClone(clip), id: uuid(), start: assets.find(a => a.id === clip.assetId)?.type === 'image' ? 0 : clip.start + consumed, duration: clip.duration - consumed };
   clip.duration = consumed; project.clips.splice(project.clips.indexOf(clip) + 1, 0, next);
+  clampFades(clip); clampFades(next);
   return next.id;
 }
 export function addMedia(project, items, uuid) {
@@ -48,5 +54,6 @@ export function keepSpeech(clip, silences, minimum = 0.35, uuid = () => crypto.r
   }
   if (end - cursor >= minimum) scenes.push({ ...clip, id: uuid(), start: cursor, duration: end - cursor });
   if (!scenes.length) throw new Error('No speech sections were found. The original scene was kept.');
+  scenes.forEach(clampFades);
   return scenes;
 }

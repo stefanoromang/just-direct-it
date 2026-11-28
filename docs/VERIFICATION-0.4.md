@@ -35,3 +35,12 @@ The earlier uncommitted editor-only 0.3.0 changes are included in this publicati
 - FFmpeg/FFprobe remain external tools on Mac/Windows/AppImage. The portable caption engine and fixed speech data ship inside the app; no runtime setup/model download.
 - OS signing/notarization is not available. Signed application-update manifests are separate.
 - Native-platform CI and final release/publication results are recorded after completion, not inferred from local checks.
+
+## Post-review fixes (source, not a replacement v0.4.0 release)
+
+- Split and pause-removal results now clamp both fades to half of each resulting scene's output duration. The same helper covers manual trim/speed changes, picture reset, trim reset and pacing; backend validation remains strict.
+- A regression test covers both split edges at multiple playback speeds and pause removal without mutating the source scene. A real Electron split-and-save check and an FFmpeg export of split faded scenes also pass.
+- **24 unit/integration tests pass**, with no skips. All three desktop suites pass sequentially: Easy editing/accessibility/export/safe close, the twenty-tool UI suite, and old-workspace migration/source preservation.
+- Desktop tests use the configured temporary directory or the operating system default. Their disposable screenshots no longer overwrite repository images. Linux test launches use the same test-only `--no-sandbox` workaround as the existing packaged smoke test; production launch settings are unchanged.
+- Patched `minimatch` 11.0.1 replaces the affected packaging dependencies through a scoped npm override. **The full `npm audit` reports zero vulnerabilities**, including development tools. A fresh Apple Silicon application package builds and passes the packaged launch/captions/removed-IPC checks with that override.
+- Release automation now installs media tools explicitly on all platforms, audits all dependencies and runs all desktop suites before packaging. The additional cross-platform run is recorded below only after it finishes. These changes do not alter the already-published v0.4.0 downloads.

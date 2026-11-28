@@ -21,6 +21,10 @@ test('real FFmpeg export preserves audio, transitions and captions; cleans rende
     const probe = JSON.parse((await run(executable('ffprobe'), ['-v', 'error', '-show_streams', '-of', 'json', soft.path])).stdout);
     assert.ok(probe.streams.some(s => s.codec_type === 'subtitle'));
     assert.notEqual(soft.path, result.path);
+    const split = structuredClone(project); split.transition = 'cut'; split.clips[0].fadeIn = .2; split.clips[0].fadeOut = .2;
+    (await import('../src/editor.mjs')).splitClip(split, 'one', .2, [asset], () => 'split');
+    const splitResult = await exportProject({ project: split, assets: [asset], mediaDir: path.join(dir, 'media'), scratchDir: path.join(dir, 'scratch'), outputDir: path.join(dir, 'out'), resolution: 720, quality: 'draft' });
+    assert.ok(Math.abs(splitResult.duration - 2) < .15); assert.equal(splitResult.hasAudio, true);
   } finally { await fs.rm(dir, { recursive: true, force: true }); }
 });
 test('scene speed, reverse, picture effects, music ducking, titles and audio-only speech timeline render', { skip: !executable('ffmpeg') || !executable('ffprobe'), timeout: 120000 }, async () => {

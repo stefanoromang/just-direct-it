@@ -36,8 +36,22 @@ jobs:
       - name: Install Linux test renderer
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libfuse2t64 xvfb
+      - name: Install macOS media tools
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install Windows media tools
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg --no-progress -y
+      - name: Audit dependencies
+        run: npm audit
       - name: Unit and integration fixtures
         run: npm test
+      - name: Desktop editing, accessibility, export and migration tests
+        if: runner.os != 'Linux'
+        run: npm run test:desktop
+      - name: Linux desktop editing, accessibility, export and migration tests
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm run test:desktop
       - name: Build operating-system packages
         run: npm run dist:${{ matrix.target }} -- --${{ matrix.arch }} --publish never
         env:

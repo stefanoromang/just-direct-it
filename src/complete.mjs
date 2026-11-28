@@ -1,4 +1,4 @@
-import { outputDuration, durationOf } from './editor.mjs';
+import { clampFades, durationOf } from './editor.mjs';
 export function filterMedia(assets, query = '', type = 'all', sort = 'recent') {
   const list = assets.filter(a => (type === 'all' || a.type === type) && a.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   return sort === 'name' ? list.sort((a,b) => a.name.localeCompare(b.name)) : sort === 'duration' ? list.sort((a,b) => a.duration - b.duration) : list;
@@ -18,7 +18,7 @@ export function pasteStyle(project, ids, style) {
 }
 export function paceScenes(project, seconds) {
   if (![2,4,6].includes(seconds)) throw new Error('Choose a supported pace.');
-  project.clips.forEach(c => { c.duration = Math.min(c.duration, seconds * (c.speed || 1)); const max = Math.min(5, outputDuration(c)/2); c.fadeIn = Math.min(c.fadeIn || 0,max); c.fadeOut = Math.min(c.fadeOut || 0,max); });
+  project.clips.forEach(c => { c.duration = Math.min(c.duration, seconds * (c.speed || 1)); clampFades(c); });
 }
 export function captionIssues(project) {
   const sorted = project.captions.map((c,index) => ({...c,index})).sort((a,b) => a.start-b.start), issues = [];
