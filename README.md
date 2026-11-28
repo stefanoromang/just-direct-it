@@ -80,7 +80,7 @@ The latest published version is **v0.4.0**. Choose the package that matches your
 
 ### Requirements worth knowing before you start
 
-- **FFmpeg and FFprobe:** required for media inspection, captions preparation and exports. They must be installed separately and discoverable on `PATH` on Mac, Windows and AppImage installations. The Debian package declares FFmpeg as a dependency.
+- **FFmpeg and FFprobe:** required for media inspection, captions preparation and exports. Use a full build with H.264/AAC encoding and the **libass / `ass` subtitle filter** for titles and burned-in captions. They must be installed separately and discoverable on `PATH` on Mac, Windows and AppImage installations. On current Homebrew, install `ffmpeg-full` and link its tools (`brew link --overwrite --force ffmpeg-full`); the smaller `ffmpeg` formula lacks subtitle rendering. The Debian package declares FFmpeg as a dependency.
 - **Automatic captions:** the portable speech engine and its fixed speech data are included in the complete release. No separate caption setup or runtime model download is needed.
 - **Internet:** needed to download the app and receive application updates. Editing, rendering and speech recognition work locally after the required components are installed.
 - **Storage:** imported files are copied into the workspace, and rendering needs temporary working space. Allow room for originals, working files and your exported movie.
