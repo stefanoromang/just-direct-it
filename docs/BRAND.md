@@ -29,8 +29,14 @@ The supplied icon keeps all its colors. The editor itself stays calm: bright cya
 
 ## The voice
 
-Friendly, short, and useful. A little cinema energy is welcome; invented testimonials, usage statistics or creator biography are not. The three-step creator story is editorial wording based on Stefano’s stated brief, not a first-person quotation or independently verified life story.
+Confident, inspirational, proactive and professional. Use clear, modern language that invites people to take the next step, with concrete editing benefits rather than grand promises. A little cinema energy is welcome; invented testimonials, usage statistics or creator biography are not. The three-step creator story is editorial wording based on Stefano’s stated brief, not a first-person quotation or independently verified life story.
 
-1. **Less “where is that button?”** Start with the ease of classic Movie Maker.
-2. **More making. Fewer paywalls.** Keep everyday local editing tools free and useful.
-3. **You call the shots.** Protect the originals and keep the creative decisions with the person editing.
+**Section:** The story behind it. **Heading:** Why Stefano Roman Gunness built Just Direct It, in 3 steps.
+
+1. **Make the first move.** Help people turn existing clips into a story, starting with what they have.
+2. **Create without barriers.** Make the practical benefits clear: free local editing, offline captions, no account/subscription gate or export watermark.
+3. **Put your vision in motion.** Keep original media unchanged and creative judgment with the person editing.
+
+**Invitation:** Your next story starts with one scene. **Action:** Start your next edit.
+
+The app's story text lives in `src/creator.mjs` and is mirrored verbatim in `README.md`; a test checks they stay aligned. Historical release notes describe the wording shipped in that release, not the current source copy.

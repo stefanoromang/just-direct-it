@@ -56,3 +56,10 @@ The earlier uncommitted editor-only 0.3.0 changes are included in this publicati
 - A fresh Apple Silicon package including the startup fix builds and passes the packaged launch/caption-readiness/removed-IPC smoke test. Its temporary build was removed; no existing installed app or published release asset was overwritten.
 - Latest source verification: https://github.com/stefanoromang/just-direct-it/actions/runs/46099833764 for commit `4557811`, completed successfully at **2026-11-28 02:58:01 UTC**. Apple Silicon, Intel Mac, Windows x64 and Linux x64 all passed dependency audits, unit/integration tests, all four desktop suites, package builds and packaged launch checks. Linux also passed Debian installation with its declared dependencies.
 - This was a manual verification run on `main`, not a release tag. Publication was correctly skipped; existing v0.4.0 installers and the installed user app were not replaced.
+
+## Modern creator story (source update)
+
+- Settings and README now share the same three-step story: **Make the first move. Create without barriers. Put your vision in motion.** Tone is inspirational, proactive and professional, based on the creator's brief rather than invented biography or testimonials.
+- The app's **Start your next edit** button returns to Add media without starting a new project or clearing the current edit. The desktop test verifies that behavior and all three rendered titles/paragraphs; a unit test prevents README/story-text drift.
+- Local result: **26/26 tests and all four desktop suites pass**, including real export and startup regression checks. The updated story fits at 390px without horizontal overflow and has no serious/critical axe-core violations in the tested settings view.
+- `docs/screenshots/story-modern.png` is a fresh capture of the real app's creator section. The earlier finished screenshots are preserved. Historical v0.4.0 release notes remain unchanged; this wording is not yet in published installers.

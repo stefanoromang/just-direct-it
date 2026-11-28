@@ -22,7 +22,7 @@ The published **v0.4.0 alpha** adds a cinema-inspired navy-and-cyan interface, t
 
 ## Explore the editor
 
-- [Why Stefano created it](#why-stefano-created-it--in-three-takes)
+- [The story behind it](#the-story-behind-it)
 - [What you can make](#what-you-can-make)
 - [Download and install](#download-and-install)
 - [Your first movie in four steps](#your-first-movie-in-four-steps)
@@ -38,21 +38,25 @@ The published **v0.4.0 alpha** adds a cinema-inspired navy-and-cyan interface, t
 - [Build, test and contribute](#build-test-and-contribute)
 - [Frequently asked questions](#frequently-asked-questions)
 
-## Why Stefano created it — in three takes
+## The story behind it
 
-### 01 · Less “where is that button?”
+**Why Stefano Roman Gunness built Just Direct It, in 3 steps.**
 
-Stefano wanted the friendly feeling of classic Movie Maker: add a clip, move a scene, tell a story. Your first movie should not require a training course. So the everyday controls get plain-language labels, a visible storyboard and a path you can follow without opening a manual.
+A simpler way to begin. More freedom to create. A story only you can tell.
 
-### 02 · More making. Fewer paywalls.
+### 01 · Make the first move.
 
-Captions, clear sound and a good-looking export belong in the everyday toolkit—not behind a surprise upgrade button. The goal is useful local editing with **no account, no subscription and no watermark**. Bring media you have the rights to use; keep the creative energy.
+An idea deserves more than a place in your camera roll. Stefano Roman Gunness built Just Direct It to make the first edit approachable: bring your clips, shape the sequence, and turn a moment into a story. Start with what you have. Build from there.
 
-### 03 · You call the shots.
+### 02 · Create without barriers.
 
-The editor handles the repetitive work; you make the decisions. Originals stay safe, Undo welcomes experiments, and the final movie stays on your computer. **A little less software wrestling. A little more “roll credits.”**
+Creative tools should help you move forward, not put another barrier in your way. Free local editing, offline captions, and exports without a watermark keep the focus on your work—not an account or subscription. More room to create. More reasons to begin.
 
-*This mission is written from Stefano’s brief for the app. It is not an invented personal biography, a first-person quotation or an affiliation with another editor.*
+### 03 · Put your vision in motion.
+
+Technology should support your judgment, not replace your voice. Keep your original media unchanged, explore each cut with Undo, and choose what the audience sees. Make the tutorial, capture the milestone, share your perspective. You direct what comes next.
+
+**Your next story starts with one scene.** [Start your next edit →](https://github.com/stefanoromang/just-direct-it/releases/latest)
 
 ## What you can make
 
@@ -275,7 +279,7 @@ These are captures of the **actual Electron editor**, not interface mockups.
 
 <details><summary><strong>See the creator story inside Settings</strong></summary>
 
-![The three-step creator story in the app](docs/screenshots/story.png)
+![The updated three-step creator story in the app](docs/screenshots/story-modern.png)
 
 </details>
 
