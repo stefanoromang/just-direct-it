@@ -1,5 +1,13 @@
 # 0.4.0 · brand and twenty-tool verification
 
+## Published release — final result
+
+- Public stable release: https://github.com/stefanoromang/just-direct-it/releases/tag/v0.4.0 . GitHub reports publication at 2026-11-28 00:04:52 UTC.
+- Successful workflow: https://github.com/stefanoromang/just-direct-it/actions/runs/46085466195 . macOS arm64, macOS Intel x64, Windows x64 and Ubuntu/Linux x64 built the bundled caption components, passed tests, packaged and launched successfully. Linux also installed the generated Debian package with its declared dependencies.
+- Five application downloads are public: Mac arm64/x64 ZIPs, Windows NSIS EXE, Debian DEB and Linux AppImage, plus checksums, Mac helper and signed update manifest.
+- Post-publication check fetched the public manifest, verified its Ed25519 signature with the app-pinned public key, and matched sizes and all five SHA-256 values against GitHub's uploaded-asset digests.
+- This confirms publication, package launch and integrity—not every customer-machine installer/update lifecycle or exhaustive feature certification. OS signing/notarization remains unavailable.
+
 ## Scope
 
 The supplied logo is used in the actual editor and configured as macOS/Windows/Linux icons. Brand colors follow its midnight-blue/cyan/coral character. Creator credit is **Stefano Roman Gunness**. The three-step mission story follows the user's prior brief; no fabricated biography, quotation, customers or testimonials.
