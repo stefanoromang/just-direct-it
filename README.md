@@ -382,7 +382,7 @@ npm start
 | `npm run build` | Build the interface with Vite |
 | `npm run build:captions` | Build/checksum the pinned portable caption engine and bundle its fixed data |
 | `npm test` | Run unit and media/security integration fixtures |
-| `npm run test:desktop` | Run the Easy editor, twenty-tool and migration suites sequentially in Electron |
+| `npm run test:desktop` | Run startup/reload, Easy editor, twenty-tool and migration suites sequentially in Electron |
 | `node tests/complete-desktop.cjs` | Exercise the new media/batch/preview/export tools |
 | `node tests/editor-migration.cjs` | Check legacy migration and source-file preservation |
 | `npm run package:mac` | Build a local Mac application directory |
@@ -396,7 +396,7 @@ Desktop tests use `OPENCODE_TMP_DIR` when set, otherwise the operating system’
 
 ### How releases are checked
 
-GitHub Actions builds on native Mac Apple Silicon, Mac Intel, Windows and Linux runners. Publication is gated on the full dependency audit, unit/integration tests, all three desktop editing/accessibility/export/migration suites, package builds, packaged-app launch checks, Debian installation and signed-manifest assembly. Media tools are installed explicitly on every platform.
+GitHub Actions builds on native Mac Apple Silicon, Mac Intel, Windows and Linux runners. Publication is gated on the full dependency audit, unit/integration tests, all four desktop startup/editing/accessibility/export/migration suites, package builds, packaged-app launch checks, Debian installation and signed-manifest assembly. Media tools are installed explicitly on every platform.
 
 For v0.4.0, all platform jobs and publication passed. The published manifest signature was independently checked against the app-pinned key, and all five package hashes/sizes matched GitHub’s uploaded-asset digests. See the [verification record](docs/VERIFICATION-0.4.md) and [successful workflow](https://github.com/stefanoromang/just-direct-it/actions/runs/46085466195).
 

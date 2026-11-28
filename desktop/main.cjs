@@ -10,6 +10,7 @@ const media = require('./media.cjs');
 const captions = require('./captions.cjs');
 const { executable } = require('./process.cjs');
 const { Updater } = require('./updater.cjs');
+const { loadEditor } = require('./window.cjs');
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'jdi', privileges: { standard: true, secure: true, stream: true, supportFetchAPI: true, corsEnabled: true } }]);
 app.setName('Just Direct it');
@@ -146,7 +147,7 @@ app.whenReady().then(async () => {
   win = new BrowserWindow({ width: 1512, height: 1000, minWidth: 390, minHeight: 640, title: 'Just Direct it', backgroundColor: '#141517', autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true } });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); win.webContents.on('will-navigate', (e, url) => { if (url !== documentURL) e.preventDefault(); }); win.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   win.on('close', e => { if (closing) return; e.preventDefault(); if ([...jobs.values()].some(j => j.status === 'running')) dialog.showMessageBox(win, { type: 'warning', buttons: ['Keep working', 'Cancel work & quit'], defaultId: 0, cancelId: 0, message: 'Work is still running', detail: 'Wait for the export or captions to finish, or cancel it. Your originals stay unchanged.' }).then(async ({ response }) => { if (response === 1) { for (const j of jobs.values()) j.controller.abort(); await Promise.allSettled([...jobs.values()].map(j => j.promise)); await finishClose(); } }); else finishClose(Boolean(updater?.pending)); });
-  updater = new Updater(app, () => !closing && !installingUpdate && activeRequests === 0 && ![...jobs.values()].some(j => j.status === 'running') && Date.now() - lastInteraction >= 60000, () => finishClose(true)); await updater.start(); await win.loadURL(documentURL);
+  updater = new Updater(app, () => !closing && !installingUpdate && activeRequests === 0 && ![...jobs.values()].some(j => j.status === 'running') && Date.now() - lastInteraction >= 60000, () => finishClose(true)); await updater.start(); await loadEditor(win, documentURL);
 }).catch(e => { dialog.showErrorBox('Just Direct it could not start', e.message); app.quit(); });
 async function finishClose(update = false) {
   if (closing || installingUpdate) return;
