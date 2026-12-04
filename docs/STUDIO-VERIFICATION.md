@@ -18,9 +18,9 @@ Observed local results: **29/29 unit/integration tests passed with no skips**, a
 
 Published source commit: `d20e6e8`. Initial native-platform verification: https://github.com/stefanoromang/just-direct-it/actions/runs/47376781986 . Linux and both Macs passed tests, desktop suites, packaging and packaged launch (plus Debian installation on Linux). Windows failed the interrupted-startup desktop test before packaging.
 
-Diagnostic run for commit `90b1d21`: https://github.com/stefanoromang/just-direct-it/actions/runs/47379812543 . Windows, Linux and Intel Mac passed the full audit/test/desktop/package/launch sequence; Linux also installed the Debian package. The Windows trace confirms the forced `ERR_ABORTED` was followed by successful trusted-page loads and working IPC. No production startup code changed between runs: diagnostics alone were added, so this passing attempt does **not** establish the earlier failure's cause or eliminate an intermittent startup-test risk.
+Diagnostic run for commit `90b1d21`: https://github.com/stefanoromang/just-direct-it/actions/runs/47379812543 . **Final conclusion: success**, completed at **2026-12-04 17:20:50 UTC**. Apple Silicon, Intel Mac, Windows and Linux passed the full audit/test/desktop/package/launch sequence; Linux also installed the Debian package. The Windows trace confirms the forced `ERR_ABORTED` was followed by successful trusted-page loads and working IPC. No production startup code changed between runs: diagnostics alone were added, so this passing attempt does **not** establish the earlier failure's cause or eliminate an intermittent startup-test risk.
 
-Apple Silicon's diagnostic job was cancelled with **zero steps and no assigned runner**. GitHub's annotation says: “The job was not acquired by Runner of type hosted even after multiple attempts”, with a runner-capacity notice. Only that job is being rerun. Apple Silicon passed the earlier source run and local packaging; the latest exact-commit CI attempt remains pending. Manual verification on `main` does not publish a replacement release.
+Apple Silicon's first diagnostic job was cancelled with **zero steps and no assigned runner**. GitHub's annotation says: “The job was not acquired by Runner of type hosted even after multiple attempts”, with a runner-capacity notice. The job-only retry acquired a runner and passed every check. Publication was correctly skipped because this is manual verification on `main`, not a release tag; no replacement installer was published.
 
 New integration coverage writes and decodes all four formats, inspects audio/video/subtitle codecs and timing, tests burned captions, rejects invalid format values, and renders every effect, transition and look. Desktop coverage exercises category selection, visual settings, copy/paste, split/save, source preview, batch edit/Undo, pacing, scene selection/zoom, actual WebM export, guide navigation, project saving and safe close. A mutation check intentionally changed transition overlap subtraction to addition: the studio timing regression failed, and the original code was restored.
 
@@ -33,7 +33,7 @@ Real Electron screenshots: `docs/screenshots/studio-editor.png`, `studio-effects
 - Preview remains approximate; final transitions, most effects and audio cleanup render on export. Review a draft before publishing.
 - One visual sequence, one soundtrack; existing project bounds and fixed caption/title times still apply. No model/provider setup or AI-control endpoint was added.
 - WebM requires libvpx-vp9/libopus. MOV is H.264/AAC, not ProRes or alpha-channel delivery. Subtitle playback depends on the player.
-- FFmpeg/FFprobe remain external requirements. OS signing/notarization and new native-platform verification are not implied by this local source update.
+- FFmpeg/FFprobe remain external requirements. Native builds and packaged launches are verified above, but OS signing/notarization and exhaustive customer-machine testing remain unavailable.
 - Build tooling uses patched cross-spawn 7.1.2, minimatch 11.0.10 and tar 8.0.2 following the current advisory audit. The tar/minimatch overrides are limited to affected ranges; Node 22+ is required. Packaging verification is required after these changes, not inferred from npm installation.
 
 ## Delivery review
@@ -43,9 +43,9 @@ The export-format input is checked against a fixed allowlist before any render d
 | Self-check | Score / 5 | Evidence and remaining improvement |
 |---|---|---|
 | Accuracy | 4 | Four actual containers and codec/subtitle streams verified; individual player support still varies. |
-| Completeness | 4 | Windows/Linux/Intel passed the diagnostic build; exact-commit Apple Silicon retry is pending after a runner-allocation failure. |
+| Completeness | 4 | All four native targets passed verification; manual screen-reader and long-project checks remain open, along with the unexplained earlier Windows startup-test failure. |
 | Clarity | 4 | Named categories and contextual inspector; the inspector remains dense on smaller laptops, where it stacks below the player. |
 | Actionability | 4 | `npm start` runs the updated source; the installed app and public downloads intentionally remain unchanged. |
 | Conciseness | 4 | Existing renderer, validation and editor controls reused with no new runtime library; earlier layout code remains historical and can be removed in a separate cleanup. |
 
-Overall: **4.0 / 5**. Highest-impact follow-up: finish native CI verification, then obtain separate approval for a release and do manual screen-reader/longer real-project checks. The visual result is a direction for the user to judge, not an objective “best editor” claim.
+Overall: **4.0 / 5**. Highest-impact follow-up: obtain separate approval for a release and do manual screen-reader/longer real-project checks. The visual result is a direction for the user to judge, not an objective “best editor” claim.
