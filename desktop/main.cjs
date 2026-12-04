@@ -28,7 +28,7 @@ function save() {
   const snapshot = structuredClone(state), operation = writeQueue.then(() => atomic(path.join(root, 'studio.json'), snapshot));
   writeQueue = operation.catch(() => {}); return operation;
 }
-const publicAsset = a => { const { generation, ...asset } = a; return { ...asset, url: `jdi://media/${a.id}` }; };
+const publicAsset = a => { const { generation, ...asset } = a; return { ...asset, url: `jdi://media/${a.id}`, ...(a.thumbnail ? {thumbnailUrl:`jdi://thumbnail/${a.id}`} : {}) }; };
 function job(type, work) {
   if ([...jobs.values()].some(j => j.status === 'running')) throw new Error('Another operation is running. Wait or cancel it before starting a new one.');
   const id = randomUUID(), controller = new AbortController(), j = { id, type, status: 'running', message: 'Starting…', percent: 0, controller };
@@ -95,7 +95,7 @@ async function invoke(action, data = {}) {
     case 'export': {
       const p = core.validateProject(data.project, state.assets); if (!p.clips.length) throw new Error('Add media to the movie first.');
       const [folder] = await choose(['openDirectory', 'createDirectory']); if (!folder) return { cancelled: true };
-      return job('Export film', (signal, progress) => media.exportProject({ project: p, assets: state.assets, mediaDir: path.join(root, 'media'), outputDir: folder, scratchDir: path.join(root, 'scratch'), resolution: data.resolution, fps: data.fps || 30, quality: data.quality || 'balanced', burnCaptions: data.burnCaptions !== false, signal, progress }));
+      return job('Export film', (signal, progress) => media.exportProject({ project: p, assets: state.assets, mediaDir: path.join(root, 'media'), outputDir: folder, scratchDir: path.join(root, 'scratch'), resolution: data.resolution, fps: data.fps || 30, quality: data.quality || 'balanced', format: data.format, burnCaptions: data.burnCaptions !== false, signal, progress }));
     }
     case 'quality': { const a = state.assets.find(a => a.id === data.id); if (!a) throw new Error('Choose a source.'); return job('Technical quality check', signal => media.qualityCheck(path.join(root, 'media', a.file), signal)); }
     case 'saveFrame': {
@@ -127,8 +127,8 @@ app.whenReady().then(async () => {
   }
   await save();
   protocol.handle('jdi', async request => {
-    const u = new URL(request.url), a = state.assets.find(a => a.id === u.pathname.slice(1)); if (u.hostname !== 'media' || !a) return new Response('Not found', { status: 404 });
-    const file = path.join(root, 'media', core.filename(a.file)), stat = await fs.stat(file), range = request.headers.get('range');
+    const u = new URL(request.url), a = state.assets.find(a => a.id === u.pathname.slice(1)); if (!['media','thumbnail'].includes(u.hostname) || !a || (u.hostname === 'thumbnail' && !a.thumbnail)) return new Response('Not found', { status: 404 });
+    const file = path.join(root, 'media', core.filename(u.hostname === 'thumbnail' ? a.thumbnail : a.file)), stat = await fs.stat(file), range = request.headers.get('range');
     const mime = { '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.webm': 'video/webm', '.mkv': 'video/x-matroska', '.m4v': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.bmp': 'image/bmp', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.ogg': 'audio/ogg' }[path.extname(file)] || 'application/octet-stream';
     const headers = { 'Access-Control-Allow-Origin': 'file://', 'Accept-Ranges': 'bytes', 'Content-Type': mime }; let start = 0, end = stat.size - 1, status = 200;
     if (range) { const m = range.match(/^bytes=(\d*)-(\d*)$/); if (!m || (!m[1] && !m[2])) return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${stat.size}` } }); start = m[1] ? Number(m[1]) : Math.max(0, stat.size - Number(m[2])); end = m[1] && m[2] ? Math.min(Number(m[2]), end) : end; if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= stat.size) return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${stat.size}` } }); status = 206; headers['Content-Range'] = `bytes ${start}-${end}/${stat.size}`; }

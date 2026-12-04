@@ -5,6 +5,56 @@ const path = require('node:path');
 const { executable, run } = require('../desktop/process.cjs');
 const { importAsset, exportProject } = require('../desktop/media.cjs');
 const tempRoot = process.env.OPENCODE_TMP_DIR || require('node:os').tmpdir();
+test('all export containers contain real video/audio and switchable subtitles; hostile formats are rejected', { skip: !executable('ffmpeg') || !executable('ffprobe'), timeout: 120000 }, async () => {
+  const dir=await fs.mkdtemp(path.join(tempRoot,'jdi-formats-'));
+  try {
+    for(const name of ['media','scratch','out'])await fs.mkdir(path.join(dir,name));
+    const source=path.join(dir,'source.mp4');
+    await run(executable('ffmpeg'),['-hide_banner','-loglevel','error','-nostdin','-n','-f','lavfi','-i','testsrc2=size=160x90:rate=24','-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-t','1','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac',source]);
+    const asset=await importAsset(source,path.join(dir,'media'));
+    assert.ok(asset.thumbnail);assert.equal((await require('../desktop/media.cjs').probe(path.join(dir,'media',asset.thumbnail))).type,'image');
+    const project={name:'Formats',clips:[{id:'one',assetId:asset.id,start:0,duration:1}],captions:[{start:0,end:.8,text:'A real subtitle'}],transition:'cut',look:'natural',normalize:false};
+    const options={project,assets:[asset],mediaDir:path.join(dir,'media'),scratchDir:path.join(dir,'scratch'),outputDir:path.join(dir,'out'),resolution:720,fps:24,quality:'draft',burnCaptions:false};
+    for(const format of ['mp4','mov','mkv','webm']){
+      const result=await exportProject({...options,format});
+      assert.equal(path.extname(result.path),'.'+format);
+      const info=JSON.parse((await run(executable('ffprobe'),['-v','error','-show_format','-show_streams','-of','json',result.path])).stdout);
+      assert.equal(info.streams.find(s=>s.codec_type==='video').codec_name,format==='webm'?'vp9':'h264');
+      assert.equal(info.streams.find(s=>s.codec_type==='audio').codec_name,format==='webm'?'opus':'aac');
+      assert.equal(info.streams.find(s=>s.codec_type==='subtitle').codec_name,format==='webm'?'webvtt':format==='mkv'?'subrip':'mov_text');
+      assert.ok(Math.abs(Number(info.format.duration)-1)<.2);
+      assert.match(await fs.readFile(result.path.replace(/\.[^.]+$/,'.srt'),'utf8'),/A real subtitle/);
+      await run(executable('ffmpeg'),['-v','error','-i',result.path,'-map','0:v:0','-map','0:a:0','-f','null','-']);
+      const burned=await exportProject({...options,format,burnCaptions:true});
+      const burnedInfo=JSON.parse((await run(executable('ffprobe'),['-v','error','-show_streams','-of','json',burned.path])).stdout);
+      assert.ok(!burnedInfo.streams.some(s=>s.codec_type==='subtitle'));assert.equal(burnedInfo.streams.find(s=>s.codec_type==='video').codec_name,format==='webm'?'vp9':'h264');
+    }
+    for(const format of ['../../bad',null,'avi'])await assert.rejects(exportProject({...options,format}),/format/i);
+    assert.deepEqual(await fs.readdir(path.join(dir,'scratch')),[]);
+  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('every studio effect and transition renders with real FFmpeg', { skip: !executable('ffmpeg') || !executable('ffprobe'), timeout: 120000 }, async () => {
+  const dir=await fs.mkdtemp(path.join(tempRoot,'jdi-palette-'));
+  try {
+    for(const name of ['media','scratch','out'])await fs.mkdir(path.join(dir,name));
+    const file=path.join(dir,'source.mp4');
+    await run(executable('ffmpeg'),['-v','error','-n','-f','lavfi','-i','testsrc2=size=160x90:rate=24','-t','2','-c:v','libx264','-pix_fmt','yuv420p',file]);
+    const asset=await importAsset(file,path.join(dir,'media'));
+    const {effects,transitions,looks}=await import('../src/studio.mjs');
+    const base={name:'Palette',clips:[{id:'one',assetId:asset.id,start:0,duration:.8}],captions:[],transition:'cut',look:'natural',normalize:false};
+    const options={assets:[asset],mediaDir:path.join(dir,'media'),scratchDir:path.join(dir,'scratch'),outputDir:path.join(dir,'out'),resolution:720,fps:24,quality:'draft'};
+    for(const[type,items]of[['effect',effects],['transition',transitions],['look',looks]])for(const[value]of items){
+      const project=structuredClone(base);
+      if(type==='effect')project.clips[0].effect=value;
+      else if(type==='look')project.look=value;
+      else{project.transition=value;project.clips.push({...project.clips[0],id:'two',start:.8});}
+      const result=await exportProject({...options,project});
+      assert.ok(result.duration>.5,`${type} ${value}`);assert.equal(result.width,1280);
+      await run(executable('ffmpeg'),['-v','error','-i',result.path,'-f','null','-']);
+    }
+    assert.deepEqual(await fs.readdir(path.join(dir,'scratch')),[]);
+  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
 test('real FFmpeg export preserves audio, transitions and captions; cleans render scratch', { skip: !executable('ffmpeg') || !executable('ffprobe'), timeout: 120000 }, async () => {
   const dir = await fs.mkdtemp(path.join(tempRoot, 'jdi-render-'));
   try {

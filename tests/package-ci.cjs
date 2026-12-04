@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
   try {
     app = await electron.launch({ executablePath: path.resolve(binary), args: process.platform === 'linux' ? ['--no-sandbox'] : [], env: { ...process.env, JDI_DATA_DIR: tmp, JDI_DISABLE_UPDATES: '1' }, timeout: 60000 });
     const page = await app.firstWindow();
-    await page.getByRole('heading', { name: 'Your movie, made simple.', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Media library', exact: true }).waitFor();
     const r = await page.evaluate(async () => await window.studio.call('bootstrap'));
     assert.equal(r.ok, true); assert.equal(r.data.captionsReady, true); assert.equal(r.data.catalog, undefined); assert.equal(r.data.recommendations, undefined);
     const u = await page.evaluate(async () => await window.studio.call('updateStatus'));

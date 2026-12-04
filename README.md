@@ -6,24 +6,25 @@
 
 **Created by Stefano Roman Gunness · Free video editing · No account · No subscription · No export watermark**
 
-Just Direct it is a desktop video editor for people who want to **make the movie, not learn an entire production suite first**. Bring your videos, photos and audio, put your scenes in order, add captions and titles, and save a finished MP4 on your own computer.
+Just Direct it is a desktop video editor for people who want to **make the movie, not learn an entire production suite first**. Bring your videos, photos and audio, shape your story in a focused studio, add captions and titles, and export **MP4, MOV, MKV or WebM** on your own computer.
 
-The idea is simple: the approachable spirit of classic Windows Movie Maker, useful modern editing tools, and a clear four-step path:
+The idea is simple: approachable editing, familiar studio organization, and a clear creative path:
 
 **Add media → Arrange → Captions → Finish**
 
-The published **v0.4.0 alpha** adds a cinema-inspired navy-and-cyan interface, the supplied clapperboard-and-camera logo, and twenty practical editing improvements. It is a working editor with documented limits—not a promise of full CapCut, Premiere or Resolve parity.
+The desktop studio keeps your media on the left, the player in the center, your selected clip’s settings on the right and a time-scaled sequence below. **Media · Audio · Text · Captions · Effects · Transitions · Filters · Canvas** stay one click away. It is a focused editor with documented limits, not a claim of professional-suite feature parity.
 
-> **Latest source fixes (`main`):** splitting scenes and removing pauses keep fades valid for saving/export; an interrupted startup load (`ERR_ABORTED`, -3) no longer quits an otherwise loading editor. Portable desktop regression tests and the patched packaging dependency are included. Local checks pass **26 unit/integration tests and four Electron suites**, with zero vulnerabilities reported by the full dependency audit. [Cross-platform verification passed](https://github.com/stefanoromang/just-direct-it/actions/runs/46099833764) on Apple Silicon, Intel Mac, Windows and Linux, including desktop suites and packaged launch checks. These fixes are in source; the published v0.4.0 installers have not been replaced.
+> **Source preview—not a new published installer:** the desktop studio and four-format export are the current source update. Existing v0.4.0 downloads still contain the earlier interface and MP4-only video export. [The previous cross-platform verification](https://github.com/stefanoromang/just-direct-it/actions/runs/46099833764) covers the startup/fade fixes before this redesign, not the new studio. See [the studio design and verification checklist](docs/STUDIO-REDESIGN.md) for this update’s scope.
 
-[**Download the latest release**](https://github.com/stefanoromang/just-direct-it/releases/latest) · [**Read the release notes**](docs/RELEASE_NOTES.md) · [**See what was verified**](docs/VERIFICATION-0.4.md) · [**Report an issue**](https://github.com/stefanoromang/just-direct-it/issues)
+[**Download the latest release**](https://github.com/stefanoromang/just-direct-it/releases/latest) · [**Read the release notes**](docs/RELEASE_NOTES.md) · [**Studio verification**](docs/STUDIO-VERIFICATION.md) · [**Report an issue**](https://github.com/stefanoromang/just-direct-it/issues)
 
-![Actual Just Direct it editor](docs/screenshots/editor.png)
+![Actual Just Direct It desktop studio](docs/screenshots/studio-editor.png)
 
 ## Explore the editor
 
 - [The story behind it](#the-story-behind-it)
 - [What you can make](#what-you-can-make)
+- [Five workflow inspirations](#five-workflow-inspirations)
 - [Download and install](#download-and-install)
 - [Your first movie in four steps](#your-first-movie-in-four-steps)
 - [The editing toolkit](#the-editing-toolkit)
@@ -70,6 +71,20 @@ Just Direct it is designed for straightforward, sequential edits such as:
 
 This is **100% a video editor**. There is no model library, model downloader, LLM connection, generative image/video dashboard or external AI-provider account. Built-in speech recognition exists only to make captions from your audio.
 
+## Five workflow inspirations
+
+Just Direct It is inspired by several established editing applications and the useful conventions they helped make familiar: clear media libraries, task-based tools, clip inspectors and visible timelines. These are **five leading free options across macOS, Windows and Linux**, not an objective popularity ranking. Their features and licensing are their own; no affiliation, endorsement, copied code or identical capability is implied.
+
+| Editor | What informs this studio | Availability / important qualification |
+|---|---|---|
+| [Kdenlive](https://kdenlive.org/download/) | Media/project organization and timeline-first editing | Free/open-source; macOS, Windows and Linux packages. |
+| [Shotcut](https://shotcut.org/download/) | Accessible filters, practical media tools and panel-based controls | Free/open-source; macOS, Windows and Linux. |
+| [OpenShot](https://www.openshot.org/download/) | Approachable scene assembly and straightforward editing actions | Free/open-source; macOS, Windows and Linux; processor/build support varies. |
+| [Blender Video Sequencer](https://docs.blender.org/manual/en/latest/editors/video_sequencer/index.html) | A visible sequence, precise timing and a flexible editing workspace | Free/open-source Blender; macOS, Windows and Linux; a broader 3D application with a steeper learning curve. |
+| [DaVinci Resolve Free](https://www.blackmagicdesign.com/products/davinciresolve) | Dedicated creative tool areas, player/inspector hierarchy and delivery controls | A free proprietary edition for macOS, Windows and Linux; Studio is paid, and codecs, hardware and OS support differ. |
+
+Use their official sites for current requirements and downloads. The studio uses its own supplied cinema artwork and navy/cyan/coral brand system.
+
 ## Download and install
 
 The latest published version is **v0.4.0**. Choose the package that matches your computer:
@@ -86,7 +101,7 @@ The latest published version is **v0.4.0**. Choose the package that matches your
 
 ### Requirements worth knowing before you start
 
-- **FFmpeg and FFprobe:** required for media inspection, captions preparation and exports. Use a full build with H.264/AAC encoding and the **libass / `ass` subtitle filter** for titles and burned-in captions. They must be installed separately and discoverable on `PATH` on Mac, Windows and AppImage installations. On current Homebrew, install `ffmpeg-full` and link its tools (`brew link --overwrite --force ffmpeg-full`); the smaller `ffmpeg` formula lacks subtitle rendering. The Debian package declares FFmpeg as a dependency.
+- **FFmpeg and FFprobe:** required for media inspection, captions preparation and exports. Use a full build with H.264/AAC encoding, **libvpx-vp9 / libopus** for WebM, and the **libass / `ass` subtitle filter** for titles and burned-in captions. They must be installed separately and discoverable on `PATH` on Mac, Windows and AppImage installations. On current Homebrew, install `ffmpeg-full` and link its tools (`brew link --overwrite --force ffmpeg-full`); the smaller `ffmpeg` formula lacks subtitle rendering. The Debian package declares FFmpeg as a dependency.
 - **Automatic captions:** the portable speech engine and its fixed speech data are included in the complete release. No separate caption setup or runtime model download is needed.
 - **Internet:** needed to download the app and receive application updates. Editing, rendering and speech recognition work locally after the required components are installed.
 - **Storage:** imported files are copied into the workspace, and rendering needs temporary working space. Allow room for originals, working files and your exported movie.
@@ -100,13 +115,13 @@ The Mac helper refuses to overwrite an existing installation. Linux AppImages re
 
 ### 1. Add media — bring the good bits
 
-Choose **Add videos or photos**. Visual files go into the storyboard in import order. Search the media shelf by name, filter by type or sort by duration. Use **Music & sound** to import a separate music or narration file.
+Open **Media → Add videos or photos**. Visual files go into the timeline in import order. Search the media shelf by name, filter by type or sort by duration. Use **Audio** to import a separate music or narration file.
 
-Selecting a media-shelf item previews that source. Selecting a storyboard scene brings you back to the movie edit. Adding files copies them; it does not move or modify the originals.
+Selecting a media-shelf item previews that source. Selecting a timeline scene brings you back to the movie edit and opens its inspector. Adding files copies them; it does not move or modify the originals.
 
 ### 2. Arrange — give the story its rhythm
 
-Choose a scene in the storyboard. Move it **Earlier** or **Later**, adjust its start and length, duplicate it, or put the playhead inside it and choose **Split here**. Checkboxes let you select multiple scenes for batch actions.
+Choose a scene in the timeline. In the right-hand inspector, move it **Earlier** or **Later**, adjust its start and length, duplicate it, or put the playhead inside it and choose **Split here**. Checkboxes let you select multiple scenes for batch actions. Timeline zoom changes the view, not your timing.
 
 Try speed, framing, a picture look or gentle photo movement. **Undo/Redo** keeps experimentation low-stress. The pacing shortcuts cap scenes at 2, 4 or 6 seconds; they do not guess which moments are meaningful.
 
@@ -118,7 +133,7 @@ Captions can be generated from the edited scene audio, the fitted voiceover trac
 
 ### 4. Finish — save something worth sharing
 
-Choose a canvas shape, whole-movie look and transition style. Use **Check my movie** for basic warnings. Then choose **Save my movie**, select a preset or custom settings, and choose a destination folder.
+Choose a shape in **Canvas**, a look in **Filters** and a style in **Transitions**. Use **Check my movie** for basic warnings. Then choose **Export**, select **MP4, MOV, MKV or WebM**, a preset or custom settings, and a destination folder. **How to use** in the sidebar includes the complete guide and the creator story.
 
 Every export gets a new filename. Play the result outside the editor before publishing: final transitions, some effects and the sound mix are rendered at export time.
 
@@ -233,12 +248,12 @@ The tool finder contains **120 granular entries**, including existing controls a
 
 | Setting | Available options |
 |---|---|
-| Video container / codecs | MP4 · H.264 video + AAC audio |
+| Video container / codecs | MP4, MOV or MKV · H.264 video + AAC audio; WebM · VP9 video + Opus audio |
 | Resolution | 720p, 1080p or 2160p output |
 | Frame rate | 24, 30 or 60 fps |
 | Quality/speed | Fast draft, balanced or high quality |
 | Canvas shapes | 16:9, 9:16, 1:1, 4:5 or 4:3 |
-| Captions in video | Burned-in text or a switchable MP4 subtitle track |
+| Captions in video | Burned-in text or switchable subtitles: mov_text in MP4/MOV, SubRip in MKV, WebVTT in WebM |
 | Caption sidecar | SRT included when caption blocks exist |
 | Separate text files | SRT, WebVTT or plain-text transcript |
 | Still image | Source-frame PNG |
@@ -253,7 +268,9 @@ The tool finder contains **120 granular entries**, including existing controls a
 
 Canvas changes are a **visible opt-in** in the export dialog. Output dimensions are rounded to even values where needed; portrait output can be 608×1080 rather than an exact mathematical 9:16 ratio. Exporting a low-resolution source at 4K does not restore missing detail.
 
-![Export presets and basic checks](docs/screenshots/export.png)
+MOV is H.264/AAC in a QuickTime container, not a ProRes master or an alpha-channel export. WebM can take longer to encode and requires libvpx-vp9/libopus in FFmpeg. Playback and switchable-subtitle support vary by player; use burned-in captions when they must always be visible.
+
+![Four video formats, export presets and basic checks](docs/screenshots/studio-export.png)
 
 ## Accessibility and keyboard controls
 
@@ -277,15 +294,21 @@ Automated axe-core accessibility checks and responsive tests have passed on the 
 
 These are captures of the **actual Electron editor**, not interface mockups.
 
-<details><summary><strong>See the creator story inside Settings</strong></summary>
+<details><summary><strong>See the effects library</strong></summary>
 
-![The updated three-step creator story in the app](docs/screenshots/story-modern.png)
+![Visual effects choices beside the player and clip inspector](docs/screenshots/studio-effects.png)
+
+</details>
+
+<details><summary><strong>See How to use and the creator story</strong></summary>
+
+![The built-in guide and creator story](docs/screenshots/studio-guide.png)
 
 </details>
 
 <details><summary><strong>See the narrow-screen layout</strong></summary>
 
-<img src="docs/screenshots/mobile.png" alt="Responsive narrow-screen editor layout" width="390">
+<img src="docs/screenshots/studio-mobile.png" alt="Responsive narrow-screen studio layout" width="390">
 
 </details>
 
@@ -365,7 +388,7 @@ The following remain marked **Planned**, not advertised as working:
 
 There is no automatic caption/title retiming after structural edits, no guarantee of flawless speech recognition, and no certification of broadcast loudness or perfect visual results. This is an alpha with a focused, sequential editing workflow.
 
-No proprietary CapCut/ChatCut templates, stock media, premium effects code or paid cloud services are unlocked. This is independent software, not an affiliated or officially compatible replacement for those products.
+No proprietary templates, stock media, premium effects code or paid cloud services are unlocked. This is independent software, not an affiliated or officially compatible replacement for other editors.
 
 ## Build, test and contribute
 
@@ -388,7 +411,7 @@ npm start
 | `npm run build` | Build the interface with Vite |
 | `npm run build:captions` | Build/checksum the pinned portable caption engine and bundle its fixed data |
 | `npm test` | Run unit and media/security integration fixtures |
-| `npm run test:desktop` | Run startup/reload, Easy editor, twenty-tool and migration suites sequentially in Electron |
+| `npm run test:desktop` | Run startup/reload, studio editing/export, tool interaction and migration suites sequentially in Electron |
 | `node tests/complete-desktop.cjs` | Exercise the new media/batch/preview/export tools |
 | `node tests/editor-migration.cjs` | Check legacy migration and source-file preservation |
 | `npm run package:mac` | Build a local Mac application directory |
@@ -408,7 +431,7 @@ For v0.4.0, all platform jobs and publication passed. The published manifest sig
 
 Local verification recorded **23 unit/integration tests**, actual editing/export smoke tests and automated accessibility checks. This establishes the tested scope, not exhaustive customer-machine or every-feature certification. OS signing/notarization and broader manual accessibility/long-form 4K testing remain open.
 
-Post-review fixes add fade-validation regression coverage for splits and pause removal, plus a real UI split-and-save check. Fade lengths are capped to each shortened scene’s output duration so these edits remain saveable. The packaging dependency override pins affected `minimatch` versions to patched **11.0.1** until upstream packaging dependencies adopt the fix.
+Post-review fixes keep fades valid after scene splits, pause removal and speed/trim changes, and protect startup from aborted navigation. The current studio source passes **29 unit/integration tests and all four Electron suites**, including real four-container exports and rendering every offered effect, look and transition. Build tooling uses patched **cross-spawn 7.1.2, minimatch 11.0.10 and tar 8.0.2**; the full dependency audit reports no known vulnerabilities. See the [studio verification record](docs/STUDIO-VERIFICATION.md) for scope and limits.
 
 ### Useful project folders
 
@@ -467,6 +490,7 @@ No. It is a granular tool inventory, not 120 separate finished professional edit
 - [Twenty additions and exact boundaries](docs/FEATURES-20-NEW.md)
 - [Baseline 100-item inventory](docs/FEATURES-100.md)
 - [Current build/test/release verification](docs/VERIFICATION-0.4.md)
+- [Desktop studio design](docs/STUDIO-REDESIGN.md) and [source verification](docs/STUDIO-VERIFICATION.md)
 - [Editor feature research](docs/EDITOR-RESEARCH-2026-11.md)
 - [Logo, palette and voice guide](docs/BRAND.md)
 - [Third-party components and licenses](THIRD_PARTY_NOTICES.md)

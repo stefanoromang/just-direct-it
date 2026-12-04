@@ -37,13 +37,13 @@ const os = require('node:os');
       timeout: 30000,
     });
     const page = await app.firstWindow({ timeout: 30000 });
-    await page.getByRole('heading', { name: 'Your movie, made simple.', exact: true }).waitFor({ timeout: 30000 });
+    await page.getByRole('heading', { name: 'Media library', exact: true }).waitFor({ timeout: 30000 });
     assert.equal(await app.evaluate(() => global.__interruptedStartup), true);
     assert.ok(await app.evaluate(() => global.__abortedLoads > 0));
     assert.deepEqual(await app.evaluate(() => global.__startupErrors), []);
     assert.equal((await page.evaluate(() => window.studio.call('bootstrap'))).ok, true);
     await page.reload();
-    await page.getByRole('heading', { name: 'Your movie, made simple.', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Media library', exact: true }).waitFor();
     assert.deepEqual(await app.evaluate(() => global.__startupErrors), []);
     console.log('PASS: a reload during startup and a later reload preserve the editor without fatal ERR_ABORTED dialogs.');
   } finally {

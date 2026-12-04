@@ -27,6 +27,12 @@ Linux uses the PNG. The UI and browser favicon use the smaller local mark. `pyth
 
 The supplied icon keeps all its colors. The editor itself stays calm: bright cyan for what you can do next; coral as a small friendly detail. No animation is required to understand the interface. High contrast, reduced motion and large controls remain available.
 
+## Desktop studio
+
+The source studio uses a compact category bar, a media/tool library, central player, right-hand clip inspector and a time-scaled sequence. These are familiar editing conventions, not another product's identity. Workflow inspirations are Kdenlive, Shotcut, OpenShot, Blender Video Sequencer and DaVinci Resolve Free; use the qualified official-source credits in README rather than claiming a ranked survey or affiliation. The source remains a free local editor. No AI-control connector is included.
+
+How to use in the sidebar includes the full creator story. Screenshots prefixed `studio-` show this source workspace; older screenshots and release notes are historical.
+
 ## The voice
 
 Confident, inspirational, proactive and professional. Use clear, modern language that invites people to take the next step, with concrete editing benefits rather than grand promises. A little cinema energy is welcome; invented testimonials, usage statistics or creator biography are not. The three-step creator story is editorial wording based on Stefano’s stated brief, not a first-person quotation or independently verified life story.

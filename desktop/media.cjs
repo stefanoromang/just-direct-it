@@ -32,7 +32,15 @@ async function importAsset(file, mediaDir) {
   const id = randomUUID();
   const dest = path.join(mediaDir, `${id}${path.extname(file).toLowerCase()}`);
   await fs.copyFile(file, dest, require('node:fs').constants.COPYFILE_EXCL);
-  return { id, name: path.basename(file), file: path.basename(dest), ...info };
+  let thumbnail;
+  if (info.type === 'video') {
+    const poster = path.join(mediaDir, `${id}-poster.jpg`);
+    try {
+      await run(executable('ffmpeg'), ['-hide_banner','-loglevel','error','-nostdin','-n','-i',dest,'-frames:v','1','-vf','scale=320:180:force_original_aspect_ratio=decrease','-q:v','4',poster], {timeout:15000});
+      await fs.access(poster); thumbnail = path.basename(poster);
+    } catch { await fs.rm(poster, {force:true}); }
+  }
+  return { id, name: path.basename(file), file: path.basename(dest), ...info, ...(thumbnail ? {thumbnail} : {}) };
 }
 function dimensions(ratio, resolution = 1080) {
   if (ratio === '9:16') return [Math.round(resolution * 9 / 16 / 2) * 2, resolution];
@@ -41,16 +49,17 @@ function dimensions(ratio, resolution = 1080) {
   if (ratio === '4:3') return [Math.round(resolution * 4 / 3 / 2) * 2, resolution];
   return [Math.round(resolution * 16 / 9 / 2) * 2, resolution];
 }
-async function exportProject({ project: raw, assets, mediaDir, outputDir, scratchDir, resolution = 1080, fps = 30, quality = 'balanced', burnCaptions = true, signal, progress = () => {} }) {
+async function exportProject({ project: raw, assets, mediaDir, outputDir, scratchDir, resolution = 1080, fps = 30, quality = 'balanced', format = 'mp4', burnCaptions = true, signal, progress = () => {} }) {
   const project = validateProject(raw, assets);
   if (!project.clips.length) throw new Error('Add at least one visual clip to the timeline.');
   if (![720, 1080, 2160].includes(resolution)) throw new Error('Choose 720p, 1080p or 2160p.');
   if (![24, 30, 60].includes(fps) || !['draft', 'balanced', 'high'].includes(quality)) throw new Error('Unsupported frame rate or quality.');
+  if (!['mp4','mov','mkv','webm'].includes(format)) throw new Error('Choose MP4, MOV, MKV or WebM format.');
   const preset = quality === 'draft' ? 'ultrafast' : 'veryfast', crf = quality === 'high' ? '18' : quality === 'draft' ? '27' : '21';
   const ffmpeg = executable('ffmpeg');
   const [w, h] = dimensions(project.ratio, resolution);
   const temp = await fs.mkdtemp(path.join(scratchDir, 'render-'));
-  const output = path.join(outputDir, `${project.name.replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 70) || 'Film'}-${Date.now()}-${randomUUID().slice(0, 6)}.mp4`);
+  const output = path.join(outputDir, `${project.name.replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 70) || 'Film'}-${Date.now()}-${randomUUID().slice(0, 6)}.${format}`);
   try {
     const parts = [];
     for (const [i, clip] of project.clips.entries()) {
@@ -104,17 +113,17 @@ async function exportProject({ project: raw, assets, mediaDir, outputDir, scratc
     }
     if (filters.length) args.push('-filter_complex', filters.join(';'));
     args.push('-map', /^\d+:/.test(video) ? video : `[${video}]`, '-map', /^\d+:/.test(audio) ? audio : `[${audio}]`);
-    if (project.captions.length && project.captionStyle.visible && !burnCaptions) args.push('-map', `${parts.length + (soundtrack ? 1 : 0)}:s:0`, '-c:s', 'mov_text');
-    const staged = path.join(temp, 'finished.mp4');
-    args.push('-t', String(durationOf(project)), '-c:v', 'libx264', '-preset', preset, '-crf', crf, '-c:a', 'aac', '-b:a', '192k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', staged);
+    if (project.captions.length && project.captionStyle.visible && !burnCaptions) args.push('-map', `${parts.length + (soundtrack ? 1 : 0)}:s:0`, '-c:s', format === 'webm' ? 'webvtt' : format === 'mkv' ? 'srt' : 'mov_text');
+    const staged = path.join(temp, `finished.${format}`);
+    args.push('-t', String(durationOf(project)), ...(format === 'webm' ? ['-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-crf',quality === 'high' ? '24' : quality === 'draft' ? '38' : '30','-b:v','0','-c:a','libopus','-b:a','160k'] : ['-c:v','libx264','-preset',preset,'-crf',crf,'-c:a','aac','-b:a','192k']), '-pix_fmt','yuv420p', ...(['mp4','mov'].includes(format) ? ['-movflags','+faststart'] : []), staged);
     progress({ message: 'Finishing transitions, captions and audio', percent: 78 });
     await run(ffmpeg, args, { signal, timeout: 3600000, cwd: temp });
     const info = await probe(staged);
     if (info.duration < 0.1 || info.width !== w || info.height !== h) throw new Error('Export verification failed.');
     await fs.copyFile(staged, output, require('node:fs').constants.COPYFILE_EXCL);
-    if (project.captions.length) await fs.writeFile(output.replace(/\.mp4$/, '.srt'), srt(project.captions), { flag: 'wx' });
+    if (project.captions.length) await fs.writeFile(output.replace(/\.[^.]+$/, '.srt'), srt(project.captions), { flag: 'wx' });
     progress({ message: 'Export complete', percent: 100 });
-    return { path: output, ...info, note: 'Single-pass -16 LUFS target; measure loudness for broadcast delivery. Review transitions, crops and captions before publishing.' };
+    return { path: output, format, ...info, note: 'Single-pass -16 LUFS target; measure loudness for broadcast delivery. Review transitions, crops and captions before publishing.' };
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
 async function qualityCheck(file, signal) {
