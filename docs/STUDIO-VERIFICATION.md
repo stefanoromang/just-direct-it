@@ -16,7 +16,11 @@ This source update redesigns the editor without adding AI control or changing pr
 
 Observed local results: **29/29 unit/integration tests passed with no skips**, all four Electron suites passed, Vite production build passed, and **full `npm audit` reported zero vulnerabilities**. A fresh Apple Silicon application package built and passed the packaged launch/captions/removed-IPC smoke check; its temporary output was removed without touching the installed app.
 
-Published source commit: `d20e6e8`. Native-platform verification run: https://github.com/stefanoromang/just-direct-it/actions/runs/47376781986 . Linux and both Macs passed tests, desktop suites, packaging and packaged launch (plus Debian installation on Linux). Windows passed its unit/integration checks but failed the interrupted-startup desktop test before packaging. Investigation is ongoing; no all-platform success is claimed. Manual verification on `main` does not publish a replacement release.
+Published source commit: `d20e6e8`. Initial native-platform verification: https://github.com/stefanoromang/just-direct-it/actions/runs/47376781986 . Linux and both Macs passed tests, desktop suites, packaging and packaged launch (plus Debian installation on Linux). Windows failed the interrupted-startup desktop test before packaging.
+
+Diagnostic run for commit `90b1d21`: https://github.com/stefanoromang/just-direct-it/actions/runs/47379812543 . Windows, Linux and Intel Mac passed the full audit/test/desktop/package/launch sequence; Linux also installed the Debian package. The Windows trace confirms the forced `ERR_ABORTED` was followed by successful trusted-page loads and working IPC. No production startup code changed between runs: diagnostics alone were added, so this passing attempt does **not** establish the earlier failure's cause or eliminate an intermittent startup-test risk.
+
+Apple Silicon's diagnostic job was cancelled with **zero steps and no assigned runner**. GitHub's annotation says: “The job was not acquired by Runner of type hosted even after multiple attempts”, with a runner-capacity notice. Only that job is being rerun. Apple Silicon passed the earlier source run and local packaging; the latest exact-commit CI attempt remains pending. Manual verification on `main` does not publish a replacement release.
 
 New integration coverage writes and decodes all four formats, inspects audio/video/subtitle codecs and timing, tests burned captions, rejects invalid format values, and renders every effect, transition and look. Desktop coverage exercises category selection, visual settings, copy/paste, split/save, source preview, batch edit/Undo, pacing, scene selection/zoom, actual WebM export, guide navigation, project saving and safe close. A mutation check intentionally changed transition overlap subtraction to addition: the studio timing regression failed, and the original code was restored.
 
@@ -39,7 +43,7 @@ The export-format input is checked against a fixed allowlist before any render d
 | Self-check | Score / 5 | Evidence and remaining improvement |
 |---|---|---|
 | Accuracy | 4 | Four actual containers and codec/subtitle streams verified; individual player support still varies. |
-| Completeness | 4 | Studio, formats, guide, credits and tests implemented; fresh native CI is now running, with Windows/Linux/Intel results pending. |
+| Completeness | 4 | Windows/Linux/Intel passed the diagnostic build; exact-commit Apple Silicon retry is pending after a runner-allocation failure. |
 | Clarity | 4 | Named categories and contextual inspector; the inspector remains dense on smaller laptops, where it stacks below the player. |
 | Actionability | 4 | `npm start` runs the updated source; the installed app and public downloads intentionally remain unchanged. |
 | Conciseness | 4 | Existing renderer, validation and editor controls reused with no new runtime library; earlier layout code remains historical and can be removed in a separate cleanup. |
